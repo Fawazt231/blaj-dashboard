@@ -1,6 +1,6 @@
 import jsPDF from 'jspdf'
 import html2canvas from 'html2canvas'
-import { calculateLuckRows } from './luckIndex'
+import { buildLuckHistory, calculateLuckRows, rankLuckRows } from './luckIndex'
 import { buildHistoricalContext, getHeadToHeadWinStreak, mergeCurrentSeasonRegularGames, shouldShowCohortTable } from './historicalContext'
 import { buildSimulationSpotlight } from './simulationSpotlight'
 
@@ -155,6 +155,18 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
     season,
     throughWeek:recapWeek,
   })
+  const comparableLuck = buildLuckHistory(log).filter(row =>
+    row.season < season && row.throughWeek === recapWeek && row.expectedGames === recapWeek
+  )
+  const completedLuck = luck.filter(row =>
+    row.expectedGames === recapWeek && Number(row.wins || 0) + Number(row.losses || 0) + Number(row.ties || 0) === recapWeek
+  )
+  const showLuckRank = comparableLuck.length > 0 && completedLuck.length === luck.length && luck.length > 0
+  const luckRanks = new Map(showLuckRank
+    ? rankLuckRows([...comparableLuck, ...completedLuck]).slice(comparableLuck.length)
+      .map(row => [row.canonical_name, row.luckiestRank])
+    : [])
+  const standingsColumns = '20px minmax(0,1fr) 28px 38px 43px 30px' + (showLuckRank ? ' 36px' : '')
   const snapshots=liveData?.playoff_odds_history?.snapshots||{}
   const currentSnapshotEntry=snapshots[String(recapWeek)]||{}
   const previousSnapshotEntry=snapshots[String(recapWeek-1)]||{}
@@ -169,7 +181,7 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
   const simulationSpotlight=buildSimulationSpotlight({liveData,excelData})
 
   const report=document.createElement('section')
-  report.setAttribute('style',`box-sizing:border-box;width:794px;height:1123px;padding:39px 48px 28px;overflow:hidden;position:relative;background:${C.paper};color:${C.ink};font-family:Georgia,"Times New Roman",serif;`)
+  report.setAttribute('style',`box-sizing:border-box;width:794px;height:1123px;padding:31px 48px 28px;overflow:hidden;position:relative;background:${C.paper};color:${C.ink};font-family:Georgia,"Times New Roman",serif;`)
   report.innerHTML=`
     <div style="display:grid;grid-template-columns:48px 1fr 95px;align-items:center;gap:12px;">
       <img src="/league_logo.jpg" alt="Blaj league logo" style="width:44px;height:44px;object-fit:cover;"/>
@@ -187,9 +199,25 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
 
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:11px;height:286px;">
       <div style="padding-right:12px;border-right:1px solid ${C.line};">
-        ${section('Standings & luck index')}
-        <div style="display:grid;grid-template-columns:20px minmax(0,1fr) 28px 38px 43px 38px;gap:3px;padding-bottom:5px;border-bottom:1px solid ${C.ink};font-family:Arial,sans-serif;font-size:6px;font-weight:900;color:${C.muted};text-transform:uppercase;"><span>#</span><span>Team</span><span>Rec</span><span style="text-align:right;">PF</span><span>Exp</span><span style="text-align:right;">Luck</span></div>
-        ${luck.map(team=>{const isPlayoff=playoff.has(team.canonical_name);const isDanger=danger.has(team.canonical_name);const sign=team.luck>0?'+':'';return `<div style="height:20px;display:grid;grid-template-columns:20px minmax(0,1fr) 28px 38px 43px 38px;gap:3px;align-items:center;border-bottom:1px solid ${C.line};background:${isPlayoff?C.playoffBg:'transparent'};font-family:Arial,sans-serif;"><strong style="font-size:8px;color:${isDanger?C.red:isPlayoff?C.green:C.ink};">${esc(team.rank)}</strong><strong style="font-size:6.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(team))}</strong><span style="font-size:6px;">${Number(team.wins||0)}-${Number(team.losses||0)}</span><span style="font-size:6px;text-align:right;">${score(team.points_for)}</span><span style="font-size:6px;">${team.expectedWins.toFixed(1)}-${team.expectedLosses.toFixed(1)}</span><strong style="font-size:7px;text-align:right;color:${team.luck>.1?C.green:team.luck<-.1?C.red:C.muted};">${sign}${team.luck.toFixed(1)}</strong></div>`}).join('')}
+        ${section(showLuckRank ? 'Standings & luck index | Rank 1 is luckiest' : 'Standings & luck index')}
+        <div style="display:grid;grid-template-columns:${standingsColumns};gap:3px;padding-bottom:5px;border-bottom:1px solid ${C.ink};font-family:Arial,sans-serif;font-size:6px;font-weight:900;color:${C.muted};text-transform:uppercase;"><span>#</span><span>Team</span><span>Rec</span><span style="text-align:right;">PF</span><span>Exp</span><span style="text-align:right;">Luck</span>${showLuckRank ? `<span style="text-align:right;">Hist. rank</span>` : ''}</div>
+        ${luck.map(team => {
+          const isPlayoff = playoff.has(team.canonical_name)
+          const isDanger = danger.has(team.canonical_name)
+          const sign = team.luck > 0 ? '+' : ''
+          const historicalRank = showLuckRank
+            ? `<span style="font-size:6px;text-align:right;">${luckRanks.get(team.canonical_name)}/${comparableLuck.length + luck.length}</span>`
+            : ''
+          return `<div style="height:20px;display:grid;grid-template-columns:${standingsColumns};gap:3px;align-items:center;border-bottom:1px solid ${C.line};background:${isPlayoff ? C.playoffBg : 'transparent'};font-family:Arial,sans-serif;">
+            <strong style="font-size:8px;color:${isDanger ? C.red : isPlayoff ? C.green : C.ink};">${esc(team.rank)}</strong>
+            <strong style="font-size:6.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(team))}</strong>
+            <span style="font-size:6px;">${Number(team.wins || 0)}-${Number(team.losses || 0)}</span>
+            <span style="font-size:6px;text-align:right;">${score(team.points_for)}</span>
+            <span style="font-size:6px;">${team.expectedWins.toFixed(1)}-${team.expectedLosses.toFixed(1)}</span>
+            <strong style="font-size:7px;text-align:right;color:${team.luck > .1 ? C.green : team.luck < -.1 ? C.red : C.muted};">${sign}${team.luck.toFixed(1)}</strong>
+            ${historicalRank}
+          </div>`
+        }).join('')}
       </div>
       <div>
         ${section(`Playoff outlook | 10k sims | vs Week ${Math.max(1,recapWeek-1)}`)}

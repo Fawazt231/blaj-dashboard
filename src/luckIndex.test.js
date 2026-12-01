@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 
-import { calculateLuckRows } from './luckIndex.js';
+import { buildLuckHistory, calculateLuckRows, rankLuckRows } from './luckIndex.js';
 
 const standings = [
   { canonical_name: 'Alpha', wins: 2, losses: 0 },
@@ -62,4 +62,30 @@ test('awards half an all-play result for equal weekly scores', () => {
     assert.equal(row.expectedWins, 0.5);
     assert.equal(row.expectedLosses, 0.5);
   });
+});
+
+test('historical luck follows weekly head-to-head records and skips playoffs', () => {
+  const matchup = (season, week, homeScore, game_type = 'regular') => ({
+    season, week, game_type, awayTeamName: 'Alpha', homeTeamName: 'Bravo',
+    awayScore: 100, homeScore, winner: homeScore > 100 ? 'Bravo' : homeScore < 100 ? 'Alpha' : null
+  });
+  const rows = buildLuckHistory([
+    matchup(2024, 2, 100),
+    matchup(2024, 1, 90),
+    { ...matchup(2024, 1, 110), awayTeamName: 'Charlie', homeTeamName: 'Delta', awayScore: 105 },
+    matchup(2024, 3, 110, 'playoff'),
+    matchup(2025, 1, 110)
+  ]);
+  const alpha = rows.filter(row => row.canonical_name === 'Alpha');
+  assert.deepEqual(alpha.map(row => [row.season, row.throughWeek, row.wins]), [
+    [2024, 1, 1], [2024, 2, 1], [2025, 1, 0]
+  ]);
+  assert.ok(Math.abs(alpha[1].expectedWins - (1 / 3 + 0.5)) < 1e-12);
+  assert.equal(alpha[2].luck, 0);
+});
+
+test('historical ranks give mathematically equal luck scores the same rank', () => {
+  const ranked = rankLuckRows([{ luck: 0.1 + 0.2 }, { luck: 0.3 }, { luck: -0.6 }]);
+  assert.deepEqual(ranked.map(row => row.luckiestRank), [1, 1, 3]);
+  assert.deepEqual(ranked.map(row => row.unluckiestRank), [2, 2, 1]);
 });

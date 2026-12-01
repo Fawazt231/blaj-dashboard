@@ -1,5 +1,80 @@
 const normalizeName = value => String(value || '').trim().toLowerCase();
 
+function allPlayWinShare(name, scores) {
+  const teamScore = scores.get(name);
+  let wins = 0;
+  for (const [opponent, score] of scores) {
+    if (opponent === name) continue;
+    if (teamScore > score) wins += 1;
+    else if (teamScore === score) wins += 0.5;
+  }
+  return wins / (scores.size - 1);
+}
+
+export function buildLuckHistory(matchLog) {
+  const seasons = new Map();
+  for (const game of matchLog || []) {
+    const season = Number(game.season);
+    const week = Number(game.week);
+    if (!Number.isInteger(season) || !Number.isInteger(week) || week < 1) continue;
+    if (String(game.game_type || 'regular').toLowerCase() !== 'regular') continue;
+    const weeks = seasons.get(season) || new Map();
+    const games = weeks.get(week) || [];
+    games.push(game);
+    weeks.set(week, games);
+    seasons.set(season, weeks);
+  }
+
+  const history = [];
+  for (const [season, weeks] of seasons) {
+    const records = new Map();
+    for (const [week, games] of [...weeks].sort(([a], [b]) => a - b)) {
+      const scores = new Map();
+      const results = new Map();
+      for (const game of games) {
+        const winner = normalizeName(game.winner);
+        for (const side of ['away', 'home']) {
+          const team = game[`${side}TeamName`];
+          const name = normalizeName(team);
+          const score = Number(game[`${side}Score`]);
+          if (!name || game[`${side}Score`] == null || !Number.isFinite(score)) continue;
+          scores.set(name, score);
+          results.set(name, { team, won: winner === name });
+        }
+      }
+      if (scores.size < 2) continue;
+
+      for (const [name, { team, won }] of results) {
+        const record = records.get(name) || {
+          season, canonical_name: team, wins: 0, expectedGames: 0, expectedWins: 0
+        };
+        record.wins += Number(won);
+        record.expectedWins += allPlayWinShare(name, scores);
+        record.expectedGames += 1;
+        records.set(name, record);
+        history.push({
+          ...record,
+          throughWeek: week,
+          expectedLosses: record.expectedGames - record.expectedWins,
+          luck: record.wins - record.expectedWins
+        });
+      }
+    }
+  }
+  return history;
+}
+
+export function rankLuckRows(rows) {
+  // Equal all-play fractions can differ slightly due to accumulation order.
+  const rankValue = row => Math.round(row.luck * 1e10);
+  return rows.map(row => ({
+    ...row,
+    luckiestRank: 1 + rows.filter(other => rankValue(other) > rankValue(row)).length,
+    unluckiestRank: 1 + rows.filter(other => rankValue(other) < rankValue(row)).length,
+    cohortSize: rows.length
+  }));
+}
+
 function scoresFromLiveMatchups(matchupsByWeek, throughWeek) {
   const weeklyScores = new Map();
 
@@ -58,17 +133,7 @@ export function calculateLuckRows(standings, {
 
     weeklyScores.forEach(scores => {
       if (!scores.has(name) || scores.size < 2) return;
-      const teamScore = scores.get(name);
-      let opponentsBeaten = 0;
-      let opponentsTied = 0;
-
-      scores.forEach((opponentScore, opponentName) => {
-        if (opponentName === name) return;
-        if (teamScore > opponentScore) opponentsBeaten += 1;
-        else if (teamScore === opponentScore) opponentsTied += 1;
-      });
-
-      expectedWins += (opponentsBeaten + opponentsTied * 0.5) / (scores.size - 1);
+      expectedWins += allPlayWinShare(name, scores);
       expectedGames += 1;
     });
 
