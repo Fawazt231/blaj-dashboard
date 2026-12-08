@@ -31,7 +31,7 @@
       "playoff_appearances": 6
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "all_time_record": "14-12-0",
       "regular_season_win_pct": 0.5385,
       "total_games": 26,
@@ -285,7 +285,7 @@
       "championship_wins": 0
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "playoff_appearances": 1,
       "playoff_games": 1,
       "playoff_wins": 0,
@@ -499,7 +499,7 @@
     },
     {
       "manager": "Aneesh",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 3,
       "T": 0,
@@ -603,7 +603,7 @@
     },
     {
       "manager": "Arpan",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 0,
       "L": 2,
       "T": 0,
@@ -699,7 +699,7 @@
     },
     {
       "manager": "Aryan",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -811,7 +811,7 @@
     },
     {
       "manager": "Fawaz",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -923,7 +923,7 @@
     },
     {
       "manager": "GeneralSod",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -1035,7 +1035,7 @@
     },
     {
       "manager": "Gmen",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 2,
       "L": 0,
       "T": 0,
@@ -1235,7 +1235,7 @@
     },
     {
       "manager": "Loomnoo",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -1290,7 +1290,7 @@
       "meetings_total": 11
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Aneesh",
       "W": 3,
       "L": 1,
@@ -1298,7 +1298,7 @@
       "meetings_total": 4
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Arpan",
       "W": 2,
       "L": 0,
@@ -1306,7 +1306,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Aryan",
       "W": 1,
       "L": 1,
@@ -1314,7 +1314,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Fawaz",
       "W": 1,
       "L": 1,
@@ -1322,7 +1322,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "GeneralSod",
       "W": 1,
       "L": 1,
@@ -1330,7 +1330,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Gmen",
       "W": 0,
       "L": 2,
@@ -1338,7 +1338,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Loomnoo",
       "W": 1,
       "L": 1,
@@ -1346,7 +1346,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Mutumbs",
       "W": 1,
       "L": 3,
@@ -1354,7 +1354,7 @@
       "meetings_total": 4
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Nabbo",
       "W": 1,
       "L": 1,
@@ -1362,7 +1362,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Will",
       "W": 1,
       "L": 1,
@@ -1370,7 +1370,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "hoo2champ",
       "W": 2,
       "L": 0,
@@ -1443,7 +1443,7 @@
     },
     {
       "manager": "Mutumbs",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 3,
       "L": 1,
       "T": 0,
@@ -1555,7 +1555,7 @@
     },
     {
       "manager": "Nabbo",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -1835,7 +1835,7 @@
     },
     {
       "manager": "Will",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -1931,7 +1931,7 @@
     },
     {
       "manager": "hoo2champ",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 0,
       "L": 2,
       "T": 0,
@@ -2037,7 +2037,7 @@
     },
     {
       "manager": "Aneesh",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 3,
       "last5_T": 0,
@@ -2141,7 +2141,7 @@
     },
     {
       "manager": "Arpan",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 0,
       "last5_L": 2,
       "last5_T": 0,
@@ -2237,7 +2237,7 @@
     },
     {
       "manager": "Aryan",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -2349,7 +2349,7 @@
     },
     {
       "manager": "Fawaz",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -2461,7 +2461,7 @@
     },
     {
       "manager": "GeneralSod",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -2573,7 +2573,7 @@
     },
     {
       "manager": "Gmen",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 2,
       "last5_L": 0,
       "last5_T": 0,
@@ -2773,7 +2773,7 @@
     },
     {
       "manager": "Loomnoo",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -2828,7 +2828,7 @@
       "meetings_considered": 5
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Aneesh",
       "last5_W": 3,
       "last5_L": 1,
@@ -2836,7 +2836,7 @@
       "meetings_considered": 4
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Arpan",
       "last5_W": 2,
       "last5_L": 0,
@@ -2844,7 +2844,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Aryan",
       "last5_W": 1,
       "last5_L": 1,
@@ -2852,7 +2852,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Fawaz",
       "last5_W": 1,
       "last5_L": 1,
@@ -2860,7 +2860,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "GeneralSod",
       "last5_W": 1,
       "last5_L": 1,
@@ -2868,7 +2868,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Gmen",
       "last5_W": 0,
       "last5_L": 2,
@@ -2876,7 +2876,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Loomnoo",
       "last5_W": 1,
       "last5_L": 1,
@@ -2884,7 +2884,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Mutumbs",
       "last5_W": 1,
       "last5_L": 3,
@@ -2892,7 +2892,7 @@
       "meetings_considered": 4
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Nabbo",
       "last5_W": 1,
       "last5_L": 1,
@@ -2900,7 +2900,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Will",
       "last5_W": 1,
       "last5_L": 1,
@@ -2908,7 +2908,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "hoo2champ",
       "last5_W": 2,
       "last5_L": 0,
@@ -2918,94 +2918,6 @@
     {
       "manager": "Mutumbs",
       "opponent": "Aneesh",
-      "last5_W": 0,
-      "last5_L": 5,
-      "last5_T": 0,
-      "meetings_considered": 5
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Arpan",
-      "last5_W": 2,
-      "last5_L": 0,
-      "last5_T": 0,
-      "meetings_considered": 2
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Aryan",
-      "last5_W": 3,
-      "last5_L": 2,
-      "last5_T": 0,
-      "meetings_considered": 5
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Fawaz",
-      "last5_W": 2,
-      "last5_L": 3,
-      "last5_T": 0,
-      "meetings_considered": 5
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "GeneralSod",
-      "last5_W": 3,
-      "last5_L": 2,
-      "last5_T": 0,
-      "meetings_considered": 5
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Gmen",
-      "last5_W": 2,
-      "last5_L": 3,
-      "last5_T": 0,
-      "meetings_considered": 5
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Jaguo",
-      "last5_W": 3,
-      "last5_L": 2,
-      "last5_T": 0,
-      "meetings_considered": 5
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Loomnoo",
-      "last5_W": 1,
-      "last5_L": 4,
-      "last5_T": 0,
-      "meetings_considered": 5
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Mihir",
-      "last5_W": 3,
-      "last5_L": 1,
-      "last5_T": 0,
-      "meetings_considered": 4
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Nabbo",
-      "last5_W": 1,
-      "last5_L": 4,
-      "last5_T": 0,
-      "meetings_considered": 5
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Nfi421",
-      "last5_W": 1,
-      "last5_L": 4,
-      "last5_T": 0,
-      "meetings_considered": 5
-    },
-    {
-      "manager": "Mutumbs",
-      "opponent": "Rohit",
       "last5_W": 0,
       "last5_L": 5,
       "last5_T": 0,
@@ -3013,6 +2925,94 @@
     },
     {
       "manager": "Mutumbs",
+      "opponent": "Arpan",
+      "last5_W": 2,
+      "last5_L": 0,
+      "last5_T": 0,
+      "meetings_considered": 2
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "Aryan",
+      "last5_W": 3,
+      "last5_L": 2,
+      "last5_T": 0,
+      "meetings_considered": 5
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "Fawaz",
+      "last5_W": 2,
+      "last5_L": 3,
+      "last5_T": 0,
+      "meetings_considered": 5
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "GeneralSod",
+      "last5_W": 3,
+      "last5_L": 2,
+      "last5_T": 0,
+      "meetings_considered": 5
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "Gmen",
+      "last5_W": 2,
+      "last5_L": 3,
+      "last5_T": 0,
+      "meetings_considered": 5
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "Jaguo",
+      "last5_W": 3,
+      "last5_L": 2,
+      "last5_T": 0,
+      "meetings_considered": 5
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "Loomnoo",
+      "last5_W": 1,
+      "last5_L": 4,
+      "last5_T": 0,
+      "meetings_considered": 5
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "Mihir D",
+      "last5_W": 3,
+      "last5_L": 1,
+      "last5_T": 0,
+      "meetings_considered": 4
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "Nabbo",
+      "last5_W": 1,
+      "last5_L": 4,
+      "last5_T": 0,
+      "meetings_considered": 5
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "Nfi421",
+      "last5_W": 1,
+      "last5_L": 4,
+      "last5_T": 0,
+      "meetings_considered": 5
+    },
+    {
+      "manager": "Mutumbs",
+      "opponent": "Rohit",
+      "last5_W": 0,
+      "last5_L": 5,
+      "last5_T": 0,
+      "meetings_considered": 5
+    },
+    {
+      "manager": "Mutumbs",
       "opponent": "Will",
       "last5_W": 2,
       "last5_L": 0,
@@ -3093,7 +3093,7 @@
     },
     {
       "manager": "Nabbo",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -3373,7 +3373,7 @@
     },
     {
       "manager": "Will",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -3469,7 +3469,7 @@
     },
     {
       "manager": "hoo2champ",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 0,
       "last5_L": 2,
       "last5_T": 0,
@@ -3575,7 +3575,7 @@
     },
     {
       "manager": "Aneesh",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 3,
       "T": 0,
@@ -3679,7 +3679,7 @@
     },
     {
       "manager": "Arpan",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 0,
       "L": 2,
       "T": 0,
@@ -3775,7 +3775,7 @@
     },
     {
       "manager": "Aryan",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -3887,7 +3887,7 @@
     },
     {
       "manager": "Fawaz",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -3999,7 +3999,7 @@
     },
     {
       "manager": "GeneralSod",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 2,
       "L": 1,
       "T": 0,
@@ -4111,7 +4111,7 @@
     },
     {
       "manager": "Gmen",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 2,
       "L": 0,
       "T": 0,
@@ -4311,7 +4311,7 @@
     },
     {
       "manager": "Loomnoo",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -4366,7 +4366,7 @@
       "meetings_total": 12
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Aneesh",
       "W": 3,
       "L": 1,
@@ -4374,7 +4374,7 @@
       "meetings_total": 4
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Arpan",
       "W": 2,
       "L": 0,
@@ -4382,7 +4382,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Aryan",
       "W": 1,
       "L": 1,
@@ -4390,7 +4390,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Fawaz",
       "W": 1,
       "L": 1,
@@ -4398,7 +4398,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "GeneralSod",
       "W": 1,
       "L": 2,
@@ -4406,7 +4406,7 @@
       "meetings_total": 3
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Gmen",
       "W": 0,
       "L": 2,
@@ -4414,7 +4414,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Loomnoo",
       "W": 1,
       "L": 1,
@@ -4422,7 +4422,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Mutumbs",
       "W": 1,
       "L": 3,
@@ -4430,7 +4430,7 @@
       "meetings_total": 4
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Nabbo",
       "W": 1,
       "L": 1,
@@ -4438,7 +4438,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Will",
       "W": 1,
       "L": 1,
@@ -4446,7 +4446,7 @@
       "meetings_total": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "hoo2champ",
       "W": 2,
       "L": 0,
@@ -4519,7 +4519,7 @@
     },
     {
       "manager": "Mutumbs",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 3,
       "L": 1,
       "T": 0,
@@ -4631,7 +4631,7 @@
     },
     {
       "manager": "Nabbo",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -4911,7 +4911,7 @@
     },
     {
       "manager": "Will",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 1,
       "L": 1,
       "T": 0,
@@ -5007,7 +5007,7 @@
     },
     {
       "manager": "hoo2champ",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "W": 0,
       "L": 2,
       "T": 0,
@@ -5113,7 +5113,7 @@
     },
     {
       "manager": "Aneesh",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 3,
       "last5_T": 0,
@@ -5217,7 +5217,7 @@
     },
     {
       "manager": "Arpan",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 0,
       "last5_L": 2,
       "last5_T": 0,
@@ -5313,7 +5313,7 @@
     },
     {
       "manager": "Aryan",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -5425,7 +5425,7 @@
     },
     {
       "manager": "Fawaz",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -5537,7 +5537,7 @@
     },
     {
       "manager": "GeneralSod",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 2,
       "last5_L": 1,
       "last5_T": 0,
@@ -5649,7 +5649,7 @@
     },
     {
       "manager": "Gmen",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 2,
       "last5_L": 0,
       "last5_T": 0,
@@ -5849,7 +5849,7 @@
     },
     {
       "manager": "Loomnoo",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -5904,7 +5904,7 @@
       "meetings_considered": 5
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Aneesh",
       "last5_W": 3,
       "last5_L": 1,
@@ -5912,7 +5912,7 @@
       "meetings_considered": 4
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Arpan",
       "last5_W": 2,
       "last5_L": 0,
@@ -5920,7 +5920,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Aryan",
       "last5_W": 1,
       "last5_L": 1,
@@ -5928,7 +5928,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Fawaz",
       "last5_W": 1,
       "last5_L": 1,
@@ -5936,7 +5936,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "GeneralSod",
       "last5_W": 1,
       "last5_L": 2,
@@ -5944,7 +5944,7 @@
       "meetings_considered": 3
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Gmen",
       "last5_W": 0,
       "last5_L": 2,
@@ -5952,7 +5952,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Loomnoo",
       "last5_W": 1,
       "last5_L": 1,
@@ -5960,7 +5960,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Mutumbs",
       "last5_W": 1,
       "last5_L": 3,
@@ -5968,7 +5968,7 @@
       "meetings_considered": 4
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Nabbo",
       "last5_W": 1,
       "last5_L": 1,
@@ -5976,7 +5976,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "Will",
       "last5_W": 1,
       "last5_L": 1,
@@ -5984,7 +5984,7 @@
       "meetings_considered": 2
     },
     {
-      "manager": "Mihir",
+      "manager": "Mihir D",
       "opponent": "hoo2champ",
       "last5_W": 2,
       "last5_L": 0,
@@ -6057,7 +6057,7 @@
     },
     {
       "manager": "Mutumbs",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 3,
       "last5_L": 1,
       "last5_T": 0,
@@ -6169,7 +6169,7 @@
     },
     {
       "manager": "Nabbo",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -6449,7 +6449,7 @@
     },
     {
       "manager": "Will",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 1,
       "last5_L": 1,
       "last5_T": 0,
@@ -6545,7 +6545,7 @@
     },
     {
       "manager": "hoo2champ",
-      "opponent": "Mihir",
+      "opponent": "Mihir D",
       "last5_W": 0,
       "last5_L": 2,
       "last5_T": 0,
@@ -15637,12 +15637,12 @@
     {
       "season": 2018,
       "week": 1,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aneesh",
       "awayScore": 88.72,
       "homeScore": 121.58,
       "winner": "Aneesh",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 32.86,
       "tie": false,
       "game_type": "regular",
@@ -15707,12 +15707,12 @@
     {
       "season": 2018,
       "week": 2,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Mutumbs",
       "awayScore": 70.16,
       "homeScore": 114.22,
       "winner": "Mutumbs",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 44.06,
       "tie": false,
       "game_type": "regular",
@@ -15805,12 +15805,12 @@
     {
       "season": 2018,
       "week": 3,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Fawaz",
       "awayScore": 87.98,
       "homeScore": 101.54,
       "winner": "Fawaz",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 13.56,
       "tie": false,
       "game_type": "regular",
@@ -15917,12 +15917,12 @@
     {
       "season": 2018,
       "week": 4,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Loomnoo",
       "awayScore": 85.72,
       "homeScore": 107.36,
       "winner": "Loomnoo",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 21.64,
       "tie": false,
       "game_type": "regular",
@@ -16015,11 +16015,11 @@
     {
       "season": 2018,
       "week": 5,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aryan",
       "awayScore": 104.94,
       "homeScore": 82.48,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Aryan",
       "margin": 22.46,
       "tie": false,
@@ -16058,10 +16058,10 @@
       "season": 2018,
       "week": 6,
       "awayTeamName": "GeneralSod",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 65.06,
       "homeScore": 85.42,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "GeneralSod",
       "margin": 20.36,
       "tie": false,
@@ -16127,12 +16127,12 @@
     {
       "season": 2018,
       "week": 7,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Nabbo",
       "awayScore": 89.7,
       "homeScore": 109.76,
       "winner": "Nabbo",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 20.06,
       "tie": false,
       "game_type": "regular",
@@ -16281,11 +16281,11 @@
     {
       "season": 2018,
       "week": 8,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Will",
       "awayScore": 60.78,
       "homeScore": 48.76,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Will",
       "margin": 12.02,
       "tie": false,
@@ -16296,11 +16296,11 @@
       "season": 2018,
       "week": 9,
       "awayTeamName": "Gmen",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 92.66,
       "homeScore": 81.62,
       "winner": "Gmen",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 11.04,
       "tie": false,
       "game_type": "regular",
@@ -16421,11 +16421,11 @@
     {
       "season": 2018,
       "week": 10,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "hoo2champ",
       "awayScore": 110.22,
       "homeScore": 72.18,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "hoo2champ",
       "margin": 38.04,
       "tie": false,
@@ -16464,10 +16464,10 @@
       "season": 2018,
       "week": 11,
       "awayTeamName": "Arpan",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 74.7,
       "homeScore": 88.36,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Arpan",
       "margin": 13.66,
       "tie": false,
@@ -16561,11 +16561,11 @@
     {
       "season": 2018,
       "week": 12,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aneesh",
       "awayScore": 97.82,
       "homeScore": 79.52,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Aneesh",
       "margin": 18.3,
       "tie": false,
@@ -16631,12 +16631,12 @@
     {
       "season": 2018,
       "week": 13,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Mutumbs",
       "awayScore": 69.62,
       "homeScore": 102.04,
       "winner": "Mutumbs",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 32.42,
       "tie": false,
       "game_type": "regular",
@@ -16799,11 +16799,11 @@
     {
       "season": 2017,
       "week": 1,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aneesh",
       "awayScore": 83.36,
       "homeScore": 73.72,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Aneesh",
       "margin": 9.64,
       "tie": false,
@@ -16869,11 +16869,11 @@
     {
       "season": 2017,
       "week": 2,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Mutumbs",
       "awayScore": 110.36,
       "homeScore": 75.82,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Mutumbs",
       "margin": 34.54,
       "tie": false,
@@ -16967,11 +16967,11 @@
     {
       "season": 2017,
       "week": 3,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Fawaz",
       "awayScore": 110.82,
       "homeScore": 80.96,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Fawaz",
       "margin": 29.86,
       "tie": false,
@@ -17079,11 +17079,11 @@
     {
       "season": 2017,
       "week": 4,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Loomnoo",
       "awayScore": 120.8,
       "homeScore": 62.22,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Loomnoo",
       "margin": 58.58,
       "tie": false,
@@ -17177,12 +17177,12 @@
     {
       "season": 2017,
       "week": 5,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aryan",
       "awayScore": 86.86,
       "homeScore": 93.18,
       "winner": "Aryan",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 6.32,
       "tie": false,
       "game_type": "regular",
@@ -17220,11 +17220,11 @@
       "season": 2017,
       "week": 6,
       "awayTeamName": "GeneralSod",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 94.5,
       "homeScore": 81.98,
       "winner": "GeneralSod",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 12.52,
       "tie": false,
       "game_type": "regular",
@@ -17289,11 +17289,11 @@
     {
       "season": 2017,
       "week": 7,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Nabbo",
       "awayScore": 89.64,
       "homeScore": 74.98,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Nabbo",
       "margin": 14.66,
       "tie": false,
@@ -17443,12 +17443,12 @@
     {
       "season": 2017,
       "week": 8,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Will",
       "awayScore": 85.3,
       "homeScore": 113.88,
       "winner": "Will",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 28.58,
       "tie": false,
       "game_type": "regular",
@@ -17458,11 +17458,11 @@
       "season": 2017,
       "week": 9,
       "awayTeamName": "Gmen",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 73.22,
       "homeScore": 70.82,
       "winner": "Gmen",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 2.4,
       "tie": false,
       "game_type": "regular",
@@ -17583,11 +17583,11 @@
     {
       "season": 2017,
       "week": 10,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "hoo2champ",
       "awayScore": 120.32,
       "homeScore": 90.28,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "hoo2champ",
       "margin": 30.04,
       "tie": false,
@@ -17626,10 +17626,10 @@
       "season": 2017,
       "week": 11,
       "awayTeamName": "Arpan",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 69.7,
       "homeScore": 111.98,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Arpan",
       "margin": 42.28,
       "tie": false,
@@ -17723,11 +17723,11 @@
     {
       "season": 2017,
       "week": 12,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aneesh",
       "awayScore": 122.2,
       "homeScore": 110.98,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Aneesh",
       "margin": 11.22,
       "tie": false,
@@ -17793,12 +17793,12 @@
     {
       "season": 2017,
       "week": 13,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Mutumbs",
       "awayScore": 101.14,
       "homeScore": 110.94,
       "winner": "Mutumbs",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 9.8,
       "tie": false,
       "game_type": "regular",
@@ -17892,11 +17892,11 @@
       "season": 2017,
       "week": 14,
       "awayTeamName": "GeneralSod",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 121.36,
       "homeScore": 102.14,
       "winner": "GeneralSod",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 19.22,
       "tie": false,
       "game_type": "playoff",
@@ -26990,12 +26990,12 @@
     {
       "season": 2018,
       "week": 1,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aneesh",
       "awayScore": 88.72,
       "homeScore": 121.58,
       "winner": "Aneesh",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 32.86,
       "tie": false,
       "game_type": "regular",
@@ -27060,12 +27060,12 @@
     {
       "season": 2018,
       "week": 2,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Mutumbs",
       "awayScore": 70.16,
       "homeScore": 114.22,
       "winner": "Mutumbs",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 44.06,
       "tie": false,
       "game_type": "regular",
@@ -27158,12 +27158,12 @@
     {
       "season": 2018,
       "week": 3,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Fawaz",
       "awayScore": 87.98,
       "homeScore": 101.54,
       "winner": "Fawaz",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 13.56,
       "tie": false,
       "game_type": "regular",
@@ -27270,12 +27270,12 @@
     {
       "season": 2018,
       "week": 4,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Loomnoo",
       "awayScore": 85.72,
       "homeScore": 107.36,
       "winner": "Loomnoo",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 21.64,
       "tie": false,
       "game_type": "regular",
@@ -27368,11 +27368,11 @@
     {
       "season": 2018,
       "week": 5,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aryan",
       "awayScore": 104.94,
       "homeScore": 82.48,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Aryan",
       "margin": 22.46,
       "tie": false,
@@ -27411,10 +27411,10 @@
       "season": 2018,
       "week": 6,
       "awayTeamName": "GeneralSod",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 65.06,
       "homeScore": 85.42,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "GeneralSod",
       "margin": 20.36,
       "tie": false,
@@ -27480,12 +27480,12 @@
     {
       "season": 2018,
       "week": 7,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Nabbo",
       "awayScore": 89.7,
       "homeScore": 109.76,
       "winner": "Nabbo",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 20.06,
       "tie": false,
       "game_type": "regular",
@@ -27634,11 +27634,11 @@
     {
       "season": 2018,
       "week": 8,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Will",
       "awayScore": 60.78,
       "homeScore": 48.76,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Will",
       "margin": 12.02,
       "tie": false,
@@ -27649,11 +27649,11 @@
       "season": 2018,
       "week": 9,
       "awayTeamName": "Gmen",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 92.66,
       "homeScore": 81.62,
       "winner": "Gmen",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 11.04,
       "tie": false,
       "game_type": "regular",
@@ -27774,11 +27774,11 @@
     {
       "season": 2018,
       "week": 10,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "hoo2champ",
       "awayScore": 110.22,
       "homeScore": 72.18,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "hoo2champ",
       "margin": 38.04,
       "tie": false,
@@ -27817,10 +27817,10 @@
       "season": 2018,
       "week": 11,
       "awayTeamName": "Arpan",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 74.7,
       "homeScore": 88.36,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Arpan",
       "margin": 13.66,
       "tie": false,
@@ -27914,11 +27914,11 @@
     {
       "season": 2018,
       "week": 12,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aneesh",
       "awayScore": 97.82,
       "homeScore": 79.52,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Aneesh",
       "margin": 18.3,
       "tie": false,
@@ -27984,12 +27984,12 @@
     {
       "season": 2018,
       "week": 13,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Mutumbs",
       "awayScore": 69.62,
       "homeScore": 102.04,
       "winner": "Mutumbs",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 32.42,
       "tie": false,
       "game_type": "regular",
@@ -28152,11 +28152,11 @@
     {
       "season": 2017,
       "week": 1,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aneesh",
       "awayScore": 83.36,
       "homeScore": 73.72,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Aneesh",
       "margin": 9.64,
       "tie": false,
@@ -28222,11 +28222,11 @@
     {
       "season": 2017,
       "week": 2,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Mutumbs",
       "awayScore": 110.36,
       "homeScore": 75.82,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Mutumbs",
       "margin": 34.54,
       "tie": false,
@@ -28320,11 +28320,11 @@
     {
       "season": 2017,
       "week": 3,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Fawaz",
       "awayScore": 110.82,
       "homeScore": 80.96,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Fawaz",
       "margin": 29.86,
       "tie": false,
@@ -28432,11 +28432,11 @@
     {
       "season": 2017,
       "week": 4,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Loomnoo",
       "awayScore": 120.8,
       "homeScore": 62.22,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Loomnoo",
       "margin": 58.58,
       "tie": false,
@@ -28530,12 +28530,12 @@
     {
       "season": 2017,
       "week": 5,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aryan",
       "awayScore": 86.86,
       "homeScore": 93.18,
       "winner": "Aryan",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 6.32,
       "tie": false,
       "game_type": "regular",
@@ -28573,11 +28573,11 @@
       "season": 2017,
       "week": 6,
       "awayTeamName": "GeneralSod",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 94.5,
       "homeScore": 81.98,
       "winner": "GeneralSod",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 12.52,
       "tie": false,
       "game_type": "regular",
@@ -28642,11 +28642,11 @@
     {
       "season": 2017,
       "week": 7,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Nabbo",
       "awayScore": 89.64,
       "homeScore": 74.98,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Nabbo",
       "margin": 14.66,
       "tie": false,
@@ -28796,12 +28796,12 @@
     {
       "season": 2017,
       "week": 8,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Will",
       "awayScore": 85.3,
       "homeScore": 113.88,
       "winner": "Will",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 28.58,
       "tie": false,
       "game_type": "regular",
@@ -28811,11 +28811,11 @@
       "season": 2017,
       "week": 9,
       "awayTeamName": "Gmen",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 73.22,
       "homeScore": 70.82,
       "winner": "Gmen",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 2.4,
       "tie": false,
       "game_type": "regular",
@@ -28936,11 +28936,11 @@
     {
       "season": 2017,
       "week": 10,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "hoo2champ",
       "awayScore": 120.32,
       "homeScore": 90.28,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "hoo2champ",
       "margin": 30.04,
       "tie": false,
@@ -28979,10 +28979,10 @@
       "season": 2017,
       "week": 11,
       "awayTeamName": "Arpan",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 69.7,
       "homeScore": 111.98,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Arpan",
       "margin": 42.28,
       "tie": false,
@@ -29076,11 +29076,11 @@
     {
       "season": 2017,
       "week": 12,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Aneesh",
       "awayScore": 122.2,
       "homeScore": 110.98,
-      "winner": "Mihir",
+      "winner": "Mihir D",
       "loser": "Aneesh",
       "margin": 11.22,
       "tie": false,
@@ -29146,12 +29146,12 @@
     {
       "season": 2017,
       "week": 13,
-      "awayTeamName": "Mihir",
+      "awayTeamName": "Mihir D",
       "homeTeamName": "Mutumbs",
       "awayScore": 101.14,
       "homeScore": 110.94,
       "winner": "Mutumbs",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 9.8,
       "tie": false,
       "game_type": "regular",
@@ -29245,11 +29245,11 @@
       "season": 2017,
       "week": 14,
       "awayTeamName": "GeneralSod",
-      "homeTeamName": "Mihir",
+      "homeTeamName": "Mihir D",
       "awayScore": 121.36,
       "homeScore": 102.14,
       "winner": "GeneralSod",
-      "loser": "Mihir",
+      "loser": "Mihir D",
       "margin": 19.22,
       "tie": false,
       "game_type": "playoff",
