@@ -30,6 +30,7 @@ import { SIMULATION_MODEL } from './simulationModelConfig'
 import { calculateLuckRows } from './luckIndex'
 import { buildProjectionLookup, buildProjectionTeamLookup, projectedLineupTotal } from './sleeperProjections'
 import SimulationExplorer from './SimulationExplorer'
+import LineupReview from './LineupReview'
 import { collectCompletedWeeklyScores } from './simulationInputs'
 
 const MONTH_NAMES_MAP = {
@@ -1163,6 +1164,7 @@ export default function App() {
           }
 
           const curWk = resolveCurrentWeek(sleeperLeague, live?.current_week)
+          live.lineupCompletedWeek = sleeperLeague?.settings?.last_scored_leg ?? (Number(live.current_week || 1) - 1)
           
           // Fetch live matchup points for weeks 1..curWk from Sleeper API
           const matchupPromises = []
@@ -1192,6 +1194,7 @@ export default function App() {
                       const liveMatchup = subItem && matchupMap[String(subItem.roster_id)]
                       if (liveMatchup) {
                         subItem.points = liveMatchup.points || 0
+                        subItem.custom_points = liveMatchup.custom_points
                         subItem.starters = liveMatchup.starters || subItem.starters
                         subItem.players = liveMatchup.players || subItem.players
                         subItem.starters_points = liveMatchup.starters_points || subItem.starters_points
@@ -1985,6 +1988,12 @@ export default function App() {
               onClick={() => setActiveTab('explorer')}
             >
               <TrendingUp size={16} /> Simulation Explorer
+            </button>
+            <button
+              className={`nav-tab ${activeTab === 'lineups' ? 'active' : ''}`}
+              onClick={() => setActiveTab('lineups')}
+            >
+              <Sliders size={16} /> Lineup Review
             </button>
           </nav>
         </div>
@@ -3073,6 +3082,8 @@ export default function App() {
       {activeTab === 'explorer' && (
         <SimulationExplorer liveData={liveData} excelData={excelData} />
       )}
+
+      {activeTab === 'lineups' && <LineupReview liveData={liveData} />}
 
       {/* PER-MANAGER PROFILE MODAL */}
       {activeManagerProfile && (

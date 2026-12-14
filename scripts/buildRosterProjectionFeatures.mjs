@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { optimizeLineup, startingSlots } from '../src/lineupResults.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const defaultSnapshotsPath = path.join(root, 'data/historical_roster_snapshots.json');
@@ -13,13 +14,6 @@ const pointInTimeRosters = Boolean(snapshots.pointInTimePolicy);
 const outputPath = process.env.ROSTER_FEATURE_OUTPUT
   ? path.resolve(root, process.env.ROSTER_FEATURE_OUTPUT)
   : path.join(root, 'data/historical_roster_projection_features.json');
-
-const FLEX_POSITIONS = {
-  FLEX: ['RB', 'WR', 'TE'],
-  WRRB_FLEX: ['WR', 'RB'],
-  REC_FLEX: ['WR', 'TE'],
-  SUPER_FLEX: ['QB', 'RB', 'WR', 'TE']
-};
 
 async function fetchJson(url) {
   const response = await fetch(url);
@@ -37,40 +31,6 @@ function customProjection(stats, scoringSettings) {
     (total, [stat, weight]) => total + Number(stats?.[stat] || 0) * Number(weight || 0),
     0
   );
-}
-
-function eligible(position, slot) {
-  return position === slot || (FLEX_POSITIONS[slot] || []).includes(position);
-}
-
-function optimizeLineup(players, rosterPositions) {
-  const slots = rosterPositions.filter(slot => slot !== 'BN' && slot !== 'IR');
-  const fullMask = (1 << slots.length) - 1;
-  let states = new Map([[0, { total: 0, lineup: [] }]]);
-
-  players.forEach(player => {
-    const next = new Map(states);
-    states.forEach((state, mask) => {
-      slots.forEach((slot, slotIndex) => {
-        const bit = 1 << slotIndex;
-        if ((mask & bit) || !eligible(player.position, slot)) return;
-        const candidate = {
-          total: state.total + player.projectedPoints,
-          lineup: [...state.lineup, { slot, ...player }]
-        };
-        const nextMask = mask | bit;
-        if (!next.has(nextMask) || next.get(nextMask).total < candidate.total) {
-          next.set(nextMask, candidate);
-        }
-      });
-    });
-    states = next;
-  });
-
-  const best = states.get(fullMask);
-  return best
-    ? { complete: true, total: best.total, lineup: best.lineup }
-    : { complete: false, total: null, lineup: [] };
 }
 
 const seasons = [];
@@ -112,10 +72,11 @@ for (const season of snapshots.seasons) {
 
     const teams = completed.teams.map(team => {
       const players = team.players.map(playerId => projections.get(String(playerId))).filter(Boolean);
-      const optimized = optimizeLineup(players, rosterPositions);
-      const selected = new Set(optimized.lineup.map(player => player.playerId));
+      const optimized = optimizeLineup(players.map(player => ({ ...player, points: player.projectedPoints })), startingSlots(rosterPositions));
+      const lineup = optimized.complete ? optimized.lineup : [];
+      const selected = new Set(lineup.map(player => player.playerId));
       const bench = players.filter(player => !selected.has(player.playerId));
-      const sortedLineup = [...optimized.lineup].sort((a, b) => b.projectedPoints - a.projectedPoints);
+      const sortedLineup = [...lineup].sort((a, b) => b.projectedPoints - a.projectedPoints);
       const sortedBench = [...bench].sort((a, b) => b.projectedPoints - a.projectedPoints);
       const topThree = sortedLineup.slice(0, 3).reduce((sum, player) => sum + player.projectedPoints, 0);
       return {
