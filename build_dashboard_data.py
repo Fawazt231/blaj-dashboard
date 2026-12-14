@@ -62,11 +62,15 @@ for uid, info in manager_config["users"].items():
 for k, v in manager_config.get("legacy_only_managers", {}).items():
     name_map[k.lower()] = v
 
-def get_canonical(name_or_id):
+def get_canonical(name_or_id, season=None):
     if not name_or_id:
         return "Unknown"
     s = str(name_or_id).strip().lower()
-    return name_map.get(s, str(name_or_id).strip())
+    name = name_map.get(s, str(name_or_id).strip())
+    cutover = manager_config.get("historical_name_cutovers", {}).get(name)
+    if cutover and season is not None and int(season) < cutover["first_season"]:
+        return cutover["prior_name"]
+    return name
 
 def build_playoff_odds_snapshot(live_data, history_data, completed_week, simulations=10000):
     """Rebuild a deterministic end-of-week playoff simulation snapshot."""
@@ -275,8 +279,8 @@ def build_full_history():
     legacy_logs_raw = df_excel_logs[df_excel_logs["season"].isin([2017, 2018])].to_dict(orient="records")
     
     for r in legacy_logs_raw:
-        away = get_canonical(r.get("awayManager") or r.get("awayTeamName"))
-        home = get_canonical(r.get("homeManager") or r.get("homeTeamName"))
+        away = get_canonical(r.get("awayManager") or r.get("awayTeamName"), r["season"])
+        home = get_canonical(r.get("homeManager") or r.get("homeTeamName"), r["season"])
         winner = away if r.get("awayWon") else (home if r.get("homeWon") else None)
         loser = home if r.get("awayWon") else (away if r.get("homeWon") else None)
         
@@ -309,7 +313,7 @@ def build_full_history():
         rosters = sleeper_get(f"https://api.sleeper.app/v1/league/{curr_id}/rosters").json()
         playoff_start_week = l_res.get("settings", {}).get("playoff_week_start", 15)
         
-        user_map = {u["user_id"]: get_canonical(u.get("display_name") or u.get("username")) for u in users}
+        user_map = {u["user_id"]: get_canonical(u.get("display_name") or u.get("username"), season) for u in users}
         roster_map = {r["roster_id"]: user_map.get(r.get("owner_id"), "Unknown") for r in rosters}
         
         # A. Regular Season Games (Weeks 1 to playoff_start_week - 1)
@@ -402,6 +406,10 @@ def build_full_history():
                 
         curr_id = l_res.get("previous_league_id")
 
+    export_history(all_logs)
+
+
+def export_history(all_logs):
     # Sort all match logs by season DESC, week ASC
     all_logs.sort(key=lambda x: (-x["season"], x["week"]))
     
@@ -610,7 +618,7 @@ def fetch_sleeper_history_and_live():
                     "season": season,
                     "champion": champ_name,
                     "team_name": team_name,
-                    "canonical_name": get_canonical(champ_name),
+                    "canonical_name": get_canonical(champ_name, season),
                     "league_id": curr_id
                 })
                 
@@ -631,7 +639,7 @@ def fetch_sleeper_history_and_live():
     user_map = {}
     for u in users_data:
         uid = u["user_id"]
-        cname = get_canonical(uid)
+        cname = get_canonical(uid, league_res["season"])
         display_name = u.get("display_name") or u.get("username") or "Unknown"
         user_map[uid] = {
             "canonical_name": cname,

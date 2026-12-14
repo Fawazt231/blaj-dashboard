@@ -9,6 +9,20 @@ const weekFourGames = history.MatchLog_PlayoffIncluded.filter(game => (
   Number(game.season) === 2026 && Number(game.week) === 4
 ));
 
+test('the historical archive attributes the roster to Nihal before 2025 and Aryan from 2025', () => {
+  const namesBySeason = new Map();
+  for (const game of history.MatchLog_PlayoffIncluded) {
+    const names = namesBySeason.get(game.season) || new Set();
+    names.add(game.awayTeamName);
+    names.add(game.homeTeamName);
+    namesBySeason.set(game.season, names);
+  }
+  for (const [season, names] of namesBySeason) {
+    assert.equal(names.has('Nihal'), season < 2025, String(season));
+    assert.equal(names.has('Aryan'), season >= 2025, String(season));
+  }
+});
+
 test('Week 4 deterministically selects the relevant tables and annotations', () => {
   const input = {
     log: history.MatchLog_PlayoffIncluded,

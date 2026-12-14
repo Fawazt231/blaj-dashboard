@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { managerNameForSeason } from './lib/managerNames.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const discovery = JSON.parse(await fs.readFile(path.join(root, 'data_discovery.json'), 'utf8'));
@@ -54,7 +55,7 @@ async function backfillSeason(entry) {
         return {
           rosterId: Number(item.roster_id),
           ownerId,
-          team: canonicalByUserId.get(ownerId) || null,
+          team: managerNameForSeason(managers, canonicalByUserId.get(ownerId), season) || null,
           matchupId: Number(item.matchup_id),
           points: Number(item.points || 0),
           starters: item.starters || [],

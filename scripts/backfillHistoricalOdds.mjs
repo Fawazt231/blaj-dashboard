@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import { runPlayoffSimulation } from '../src/playoffSimulatorEngine.js';
+import { managerNameForSeason } from './lib/managerNames.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const history = JSON.parse(await fs.readFile(path.join(root, 'public/data/excel_history.json'), 'utf8'));
@@ -104,7 +105,7 @@ async function fetchSeasonConfiguration({ season, league_id: leagueId }) {
   let divisions = {};
   let divisionByTeam = new Map();
   rosters.forEach(roster => {
-    const name = canonicalByUserId.get(String(roster.owner_id));
+    const name = managerNameForSeason(managers, canonicalByUserId.get(String(roster.owner_id)), season);
     if (!name) return;
     if (roster.settings?.division == null) return;
     const division = String(roster.settings.division);

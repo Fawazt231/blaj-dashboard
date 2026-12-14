@@ -66,6 +66,9 @@
       "excel_names": ["Aryankara"]
     }
   },
+  "historical_name_cutovers": {
+    "Aryan": { "first_season": 2025, "prior_name": "Nihal" }
+  },
   "legacy_only_managers": {
     "Arpan": "Arpan",
     "MihirDoshi": "Mihir D",
