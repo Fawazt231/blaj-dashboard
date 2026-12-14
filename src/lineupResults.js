@@ -10,7 +10,7 @@ export const eligible = (positions, slot) =>
   positions.some(position => position === slot || FLEX_POSITIONS[slot]?.includes(position));
 
 export function optimizeLineup(players, slots) {
-  const states = new Map([[0, { total: 0, lineup: [] }]]);
+  const states = new Map([[0, { total: 0, kept: 0, lineup: [] }]]);
   for (const player of players) {
     for (const [mask, state] of [...states]) {
       slots.forEach((slot, index) => {
@@ -18,15 +18,17 @@ export function optimizeLineup(players, slots) {
         if (mask & bit || !eligible(player.positions || [player.position], slot)) return;
         const next = mask | bit;
         const total = state.total + player.points;
-        if (!states.has(next) || total > states.get(next).total) {
-          states.set(next, { total, lineup: [...state.lineup, { ...player, slot }] });
+        const kept = state.kept + Number(Boolean(player.started));
+        const current = states.get(next);
+        if (!current || total > current.total || (total === current.total && kept > current.kept)) {
+          states.set(next, { total, kept, lineup: [...state.lineup, { ...player, slot }] });
         }
       });
     }
   }
   const full = states.get((1 << slots.length) - 1);
   if (full) return { ...full, complete: true };
-  const best = [...states.values()].sort((a, b) => b.lineup.length - a.lineup.length || b.total - a.total)[0];
+  const best = [...states.values()].sort((a, b) => b.lineup.length - a.lineup.length || b.total - a.total || b.kept - a.kept)[0];
   return { ...best, complete: false };
 }
 
@@ -36,14 +38,24 @@ export function lineupResult(entry, slots, positions) {
   if (!entry.team || !Array.isArray(entry.players) || !entry.players.length ||
       entry.starters?.length !== slots.length || !Number.isFinite(entry.points) || !entry.playerPoints) return null;
   const actual = cents(entry.points);
+  const originalIds = new Set(entry.starters);
   const startersTotal = entry.starters.reduce((total, id) => total + cents(entry.playerPoints[id] ?? 0), 0);
   const players = [...new Set(entry.players)].map(id => ({
-    id, positions: positions[id], points: cents(entry.playerPoints[id] ?? 0)
+    id, positions: positions[id], points: cents(entry.playerPoints[id] ?? 0), started: originalIds.has(id)
   }));
   if (actual !== startersTotal || players.some(player => !player.positions?.length)) return null;
   const best = optimizeLineup(players, slots);
   if (best.total < actual) return null;
-  return { name: entry.team, actual, optimal: best.total };
+  const optimalIds = new Set(best.lineup.map(player => player.id));
+  const swapsIn = best.lineup
+    .filter(player => !originalIds.has(player.id))
+    .map(({ id, slot, points }) => ({ id, slot, points }));
+  const swapsOut = entry.starters.flatMap((id, index) => (
+    id && id !== '0' && !optimalIds.has(id)
+      ? [{ id, slot: slots[index], points: cents(entry.playerPoints[id] ?? 0) }]
+      : []
+  ));
+  return { name: entry.team, actual, optimal: best.total, swapsIn, swapsOut };
 }
 
 export function analyzeCurrentLineups(live, positions) {
@@ -79,7 +91,7 @@ export function summarizeLineups(games) {
       const opponent = game.teams[1 - index];
       const row = teams.get(team.name) || {
         name: team.name, games: 0, actualWins: 0, oneWins: 0, bothWins: 0,
-        missedOne: 0, missedBoth: 0, lostBoth: 0, pointsLeft: 0, changes: []
+        missedOne: 0, missedBoth: 0, lostBoth: 0, pointsLeft: 0, matchups: []
       };
       const actual = Math.sign(team.actual - opponent.actual);
       const one = Math.sign(team.optimal - opponent.actual);
@@ -92,9 +104,7 @@ export function summarizeLineups(games) {
       row.missedBoth += Number(actual < 0 && both > 0);
       row.lostBoth += Number(actual > 0 && both < 0);
       row.pointsLeft += team.optimal - team.actual;
-      if (actual !== one || actual !== both) {
-        row.changes.push({ season: game.season, week: game.week, team, opponent, actual, one, both });
-      }
+      row.matchups.push({ season: game.season, week: game.week, team, opponent, actual, one, both });
       teams.set(team.name, row);
     });
   }

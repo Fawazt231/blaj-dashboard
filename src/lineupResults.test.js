@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { optimizeLineup, summarizeLineups, analyzeCurrentLineups } from './lineupResults.js';
+import { optimizeLineup, summarizeLineups, analyzeCurrentLineups, lineupResult } from './lineupResults.js';
 
 test('lineup optimization assigns players once and obeys historical flex eligibility', () => {
   const players = [
@@ -33,4 +33,23 @@ test('matches use finalized weeks, and opposed optimization can reverse an actua
   const [alpha, beta] = summarizeLineups(games);
   assert.deepEqual([alpha.actualWins, alpha.oneWins, alpha.bothWins, alpha.lostBoth], [1, 1, 0, 1]);
   assert.deepEqual([beta.actualWins, beta.oneWins, beta.bothWins, beta.missedOne, beta.missedBoth], [0, 1, 1, 1, 1]);
+  assert.deepEqual(alpha.matchups[0].team.swapsIn, [{ id: 'Alphabench', slot: 'QB', points: 1100 }]);
+  assert.deepEqual(alpha.matchups[0].opponent.swapsOut, [{ id: 'Beta', slot: 'QB', points: 900 }]);
+});
+
+test('equal-scoring optimal lineups keep starters when possible', () => {
+  const slots = ['RB', 'FLEX'];
+  const positions = { bench: ['RB'], starter: ['RB'], receiver: ['WR'] };
+  const team = {
+    team: 'Example', points: 20,
+    players: ['bench', 'starter', 'receiver'], starters: ['starter', 'receiver'],
+    playerPoints: { bench: 10, starter: 10, receiver: 10 }
+  };
+  const tied = lineupResult(team, slots, positions);
+  assert.deepEqual(tied.swapsIn, []);
+  assert.deepEqual(tied.swapsOut, []);
+  const improved = lineupResult({ ...team, points: 17, playerPoints: { bench: 13, starter: 10, receiver: 7 } }, slots, positions);
+  assert.equal(improved.optimal, 2300);
+  assert.equal(improved.swapsIn[0].id, 'bench');
+  assert.equal(improved.swapsOut[0].id, 'receiver');
 });

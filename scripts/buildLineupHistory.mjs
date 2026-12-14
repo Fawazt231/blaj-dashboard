@@ -52,4 +52,17 @@ const seasons = archive.seasons.map(season => {
 
 const liveIds = new Set(Object.values(live.matchups_by_week).flat(2).flatMap(team => team.players || []));
 const livePositions = Object.fromEntries(Object.entries(positions).filter(([id]) => players[id].active || liveIds.has(id)));
-await fs.writeFile(new URL('../public/data/lineup_history.json', import.meta.url), JSON.stringify({ seasons, livePositions }) + '\n');
+const namedIds = new Set(Object.keys(livePositions));
+for (const { games } of seasons) {
+  for (const { teams } of games) {
+    for (const team of teams) {
+      for (const { id } of [...team.swapsIn, ...team.swapsOut]) namedIds.add(id);
+    }
+  }
+}
+const playerNames = Object.fromEntries([...namedIds].sort().map(id => {
+  const player = players[id];
+  const name = player?.full_name || [player?.first_name, player?.last_name].filter(Boolean).join(' ');
+  return [id, name || (/^[A-Z]{2,3}$/.test(id) ? `${id} D/ST` : id)];
+}));
+await fs.writeFile(new URL('../public/data/lineup_history.json', import.meta.url), JSON.stringify({ seasons, livePositions, playerNames }) + '\n');
