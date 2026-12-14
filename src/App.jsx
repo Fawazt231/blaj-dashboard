@@ -31,6 +31,7 @@ import { calculateLuckRows } from './luckIndex'
 import { buildProjectionLookup, buildProjectionTeamLookup, projectedLineupTotal } from './sleeperProjections'
 import SimulationExplorer from './SimulationExplorer'
 import LineupReview from './LineupReview'
+import PlayoffOddsChart from './PlayoffOddsChart'
 import { collectCompletedWeeklyScores } from './simulationInputs'
 
 const MONTH_NAMES_MAP = {
@@ -2787,7 +2788,9 @@ export default function App() {
 
       {/* TAB 4: PLAYOFF SIMULATOR */}
       {activeTab === 'simulator' && (
-        <main style={{ display: 'grid', gridTemplateColumns: '320px 1fr', gap: '1.5rem' }}>
+        <>
+        <PlayoffOddsChart history={liveData.playoff_odds_history} />
+        <main className="playoff-simulator-layout">
           {/* LEFT PANEL: SIMULATOR CONTROLS */}
           <aside className="card">
             <div className="card-title" style={{ marginBottom: '1rem' }}>
@@ -2992,7 +2995,7 @@ export default function App() {
           </aside>
 
           {/* RIGHT PANEL: SIMULATION RESULTS TABLE */}
-          <section className="card">
+          <section className="card playoff-simulator-results">
             <div className="card-title" style={{ justifyContent: 'space-between', marginBottom: '1.25rem' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                 <Cpu size={20} color="var(--accent-blue)" /> Simulated Playoff & Punishment Odds
@@ -3076,6 +3079,7 @@ export default function App() {
             )}
           </section>
         </main>
+        </>
       )}
 
       {/* TAB 5: CONDITIONAL SIMULATION EXPLORER */}

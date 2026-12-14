@@ -1,0 +1,99 @@
+.playoff-simulator-layout {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  gap: 1.5rem;
+}
+
+.playoff-simulator-results {
+  overflow-x: auto;
+}
+
+@media (max-width: 800px) {
+  .playoff-simulator-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.playoff-odds-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: .75rem 1.5rem;
+  margin-bottom: .75rem;
+}
+
+.playoff-odds-heading p,
+.playoff-odds-caption {
+  color: var(--text-secondary);
+  font-size: .875rem;
+}
+
+.playoff-odds-control {
+  display: grid;
+  gap: .25rem;
+  font-size: .825rem;
+}
+
+.playoff-odds-control select {
+  color: var(--text-primary);
+  background: var(--bg-primary);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: .4rem .55rem;
+  font: inherit;
+}
+
+.playoff-odds-plot {
+  min-width: 0;
+}
+
+.playoff-odds-plot svg {
+  display: block;
+}
+
+.playoff-odds-plot text {
+  fill: var(--text-secondary);
+  font-size: 12px;
+}
+
+.playoff-odds-grid {
+  stroke: var(--border-color);
+}
+
+.playoff-odds-cursor {
+  stroke: var(--text-muted);
+  stroke-dasharray: 3 4;
+}
+
+.playoff-odds-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(138px, 1fr));
+  gap: .4rem;
+}
+
+.playoff-odds-legend button {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: .35rem;
+  min-height: 44px;
+  padding: .35rem .45rem;
+  color: var(--text-primary);
+  background: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: .8rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.playoff-odds-legend button[aria-pressed="true"] {
+  border-color: var(--accent-purple);
+  background: var(--bg-card-hover);
+}
+
+.playoff-odds-caption {
+  margin-top: .65rem;
+}
