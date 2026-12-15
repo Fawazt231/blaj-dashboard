@@ -2,9 +2,9 @@
   "PerManagerSummary": [
     {
       "manager": "Loomnoo",
-      "all_time_record": "78-57-0",
-      "regular_season_win_pct": 0.5778,
-      "total_games": 135,
+      "all_time_record": "78-58-0",
+      "regular_season_win_pct": 0.5735,
+      "total_games": 136,
       "highest_score": 159.16,
       "lowest_score": 62.22,
       "week1_record": "7-3-0",
@@ -12,23 +12,13 @@
     },
     {
       "manager": "Fawaz",
-      "all_time_record": "73-62-0",
-      "regular_season_win_pct": 0.5407,
-      "total_games": 135,
+      "all_time_record": "74-62-0",
+      "regular_season_win_pct": 0.5441,
+      "total_games": 136,
       "highest_score": 157.7,
       "lowest_score": 44.64,
       "week1_record": "4-6-0",
       "playoff_appearances": 7
-    },
-    {
-      "manager": "hoo2champ",
-      "all_time_record": "73-62-0",
-      "regular_season_win_pct": 0.5407,
-      "total_games": 135,
-      "highest_score": 169.2,
-      "lowest_score": 46.76,
-      "week1_record": "7-3-0",
-      "playoff_appearances": 6
     },
     {
       "manager": "Mihir D",
@@ -41,40 +31,50 @@
       "playoff_appearances": 1
     },
     {
+      "manager": "hoo2champ",
+      "all_time_record": "73-63-0",
+      "regular_season_win_pct": 0.5368,
+      "total_games": 136,
+      "highest_score": 169.2,
+      "lowest_score": 46.76,
+      "week1_record": "7-3-0",
+      "playoff_appearances": 6
+    },
+    {
       "manager": "GeneralSod",
-      "all_time_record": "72-63-0",
-      "regular_season_win_pct": 0.5333,
-      "total_games": 135,
+      "all_time_record": "72-64-0",
+      "regular_season_win_pct": 0.5294,
+      "total_games": 136,
       "highest_score": 165.86,
       "lowest_score": 51.9,
       "week1_record": "6-4-0",
       "playoff_appearances": 7
     },
     {
-      "manager": "Rohit",
-      "all_time_record": "58-51-0",
-      "regular_season_win_pct": 0.5321,
-      "total_games": 109,
-      "highest_score": 162.18,
-      "lowest_score": 50.64,
-      "week1_record": "3-5-0",
-      "playoff_appearances": 2
-    },
-    {
       "manager": "Nfi421",
-      "all_time_record": "57-52-0",
-      "regular_season_win_pct": 0.5229,
-      "total_games": 109,
+      "all_time_record": "58-52-0",
+      "regular_season_win_pct": 0.5273,
+      "total_games": 110,
       "highest_score": 158.42,
       "lowest_score": 52.02,
       "week1_record": "5-3-0",
       "playoff_appearances": 2
     },
     {
+      "manager": "Rohit",
+      "all_time_record": "58-52-0",
+      "regular_season_win_pct": 0.5273,
+      "total_games": 110,
+      "highest_score": 162.18,
+      "lowest_score": 50.64,
+      "week1_record": "3-5-0",
+      "playoff_appearances": 2
+    },
+    {
       "manager": "Aneesh",
-      "all_time_record": "69-66-0",
-      "regular_season_win_pct": 0.5111,
-      "total_games": 135,
+      "all_time_record": "69-67-0",
+      "regular_season_win_pct": 0.5074,
+      "total_games": 136,
       "highest_score": 165.16,
       "lowest_score": 51.42,
       "week1_record": "6-4-0",
@@ -82,9 +82,9 @@
     },
     {
       "manager": "Nabbo",
-      "all_time_record": "66-69-0",
-      "regular_season_win_pct": 0.4889,
-      "total_games": 135,
+      "all_time_record": "67-69-0",
+      "regular_season_win_pct": 0.4926,
+      "total_games": 136,
       "highest_score": 158.52,
       "lowest_score": 37.76,
       "week1_record": "3-7-0",
@@ -92,9 +92,9 @@
     },
     {
       "manager": "Jaguo",
-      "all_time_record": "51-58-0",
-      "regular_season_win_pct": 0.4679,
-      "total_games": 109,
+      "all_time_record": "52-58-0",
+      "regular_season_win_pct": 0.4727,
+      "total_games": 110,
       "highest_score": 164.08,
       "lowest_score": 42.94,
       "week1_record": "4-4-0",
@@ -102,9 +102,9 @@
     },
     {
       "manager": "Gmen",
-      "all_time_record": "63-72-0",
-      "regular_season_win_pct": 0.4667,
-      "total_games": 135,
+      "all_time_record": "64-72-0",
+      "regular_season_win_pct": 0.4706,
+      "total_games": 136,
       "highest_score": 153.34,
       "lowest_score": 52.86,
       "week1_record": "4-6-0",
@@ -122,9 +122,9 @@
     },
     {
       "manager": "Mutumbs",
-      "all_time_record": "62-73-0",
-      "regular_season_win_pct": 0.4593,
-      "total_games": 135,
+      "all_time_record": "62-74-0",
+      "regular_season_win_pct": 0.4559,
+      "total_games": 136,
       "highest_score": 151.0,
       "lowest_score": 49.06,
       "week1_record": "6-4-0",
@@ -141,22 +141,22 @@
       "playoff_appearances": 0
     },
     {
+      "manager": "Aryan",
+      "all_time_record": "8-20-0",
+      "regular_season_win_pct": 0.2857,
+      "total_games": 28,
+      "highest_score": 128.98,
+      "lowest_score": 55.6,
+      "week1_record": "0-2-0",
+      "playoff_appearances": 0
+    },
+    {
       "manager": "Arpan",
       "all_time_record": "7-19-0",
       "regular_season_win_pct": 0.2692,
       "total_games": 26,
       "highest_score": 127.34,
       "lowest_score": 53.34,
-      "week1_record": "0-2-0",
-      "playoff_appearances": 0
-    },
-    {
-      "manager": "Aryan",
-      "all_time_record": "7-20-0",
-      "regular_season_win_pct": 0.2593,
-      "total_games": 27,
-      "highest_score": 128.98,
-      "lowest_score": 55.6,
       "week1_record": "0-2-0",
       "playoff_appearances": 0
     }
@@ -317,9 +317,9 @@
     {
       "season": 2026,
       "manager": "hoo2champ",
-      "avg_points_per_game": 119.64,
-      "total_points": 1555.28,
-      "games_played": 13
+      "avg_points_per_game": 120.42,
+      "total_points": 1685.86,
+      "games_played": 14
     },
     {
       "season": 2023,
@@ -350,6 +350,13 @@
       "games_played": 14
     },
     {
+      "season": 2026,
+      "manager": "Nabbo",
+      "avg_points_per_game": 114.87,
+      "total_points": 1608.24,
+      "games_played": 14
+    },
+    {
       "season": 2024,
       "manager": "Nabbo",
       "avg_points_per_game": 113.93,
@@ -366,25 +373,18 @@
     {
       "season": 2026,
       "manager": "Nfi421",
-      "avg_points_per_game": 113.41,
-      "total_points": 1474.38,
-      "games_played": 13
-    },
-    {
-      "season": 2026,
-      "manager": "Nabbo",
-      "avg_points_per_game": 113.19,
-      "total_points": 1471.5,
-      "games_played": 13
+      "avg_points_per_game": 113.02,
+      "total_points": 1582.32,
+      "games_played": 14
     }
   ],
   "Top10_Seasons_InclPlayoffs": [
     {
       "season": 2026,
       "manager": "hoo2champ",
-      "avg_points_per_game": 119.64,
-      "total_points": 1555.28,
-      "games_played": 13
+      "avg_points_per_game": 120.42,
+      "total_points": 1685.86,
+      "games_played": 14
     },
     {
       "season": 2024,
@@ -408,6 +408,13 @@
       "games_played": 15
     },
     {
+      "season": 2026,
+      "manager": "Nabbo",
+      "avg_points_per_game": 114.87,
+      "total_points": 1608.24,
+      "games_played": 14
+    },
+    {
       "season": 2024,
       "manager": "Nfi421",
       "avg_points_per_game": 114.66,
@@ -429,13 +436,6 @@
       "games_played": 16
     },
     {
-      "season": 2026,
-      "manager": "Nfi421",
-      "avg_points_per_game": 113.41,
-      "total_points": 1474.38,
-      "games_played": 13
-    },
-    {
       "season": 2025,
       "manager": "Jaguo",
       "avg_points_per_game": 113.27,
@@ -443,11 +443,11 @@
       "games_played": 16
     },
     {
-      "season": 2026,
-      "manager": "Nabbo",
-      "avg_points_per_game": 113.19,
-      "total_points": 1471.5,
-      "games_played": 13
+      "season": 2021,
+      "manager": "Loomnoo",
+      "avg_points_per_game": 113.16,
+      "total_points": 1810.64,
+      "games_played": 16
     }
   ],
   "H2H_AllTime": [
@@ -535,9 +535,9 @@
       "manager": "Aneesh",
       "opponent": "Nfi421",
       "W": 7,
-      "L": 7,
+      "L": 8,
       "T": 0,
-      "meetings_total": 14
+      "meetings_total": 15
     },
     {
       "manager": "Aneesh",
@@ -710,10 +710,10 @@
     {
       "manager": "Aryan",
       "opponent": "Mutumbs",
-      "W": 0,
+      "W": 1,
       "L": 3,
       "T": 0,
-      "meetings_total": 3
+      "meetings_total": 4
     },
     {
       "manager": "Aryan",
@@ -798,10 +798,10 @@
     {
       "manager": "Fawaz",
       "opponent": "Loomnoo",
-      "W": 8,
+      "W": 9,
       "L": 7,
       "T": 0,
-      "meetings_total": 15
+      "meetings_total": 16
     },
     {
       "manager": "Fawaz",
@@ -903,9 +903,9 @@
       "manager": "GeneralSod",
       "opponent": "Gmen",
       "W": 8,
-      "L": 9,
+      "L": 10,
       "T": 0,
-      "meetings_total": 17
+      "meetings_total": 18
     },
     {
       "manager": "GeneralSod",
@@ -1022,10 +1022,10 @@
     {
       "manager": "Gmen",
       "opponent": "GeneralSod",
-      "W": 9,
+      "W": 10,
       "L": 8,
       "T": 0,
-      "meetings_total": 17
+      "meetings_total": 18
     },
     {
       "manager": "Gmen",
@@ -1190,10 +1190,10 @@
     {
       "manager": "Jaguo",
       "opponent": "Rohit",
-      "W": 8,
+      "W": 9,
       "L": 5,
       "T": 0,
-      "meetings_total": 13
+      "meetings_total": 14
     },
     {
       "manager": "Jaguo",
@@ -1231,9 +1231,9 @@
       "manager": "Loomnoo",
       "opponent": "Fawaz",
       "W": 7,
-      "L": 8,
+      "L": 9,
       "T": 0,
-      "meetings_total": 15
+      "meetings_total": 16
     },
     {
       "manager": "Loomnoo",
@@ -1431,9 +1431,9 @@
       "manager": "Mutumbs",
       "opponent": "Aryan",
       "W": 3,
-      "L": 0,
+      "L": 1,
       "T": 0,
-      "meetings_total": 3
+      "meetings_total": 4
     },
     {
       "manager": "Mutumbs",
@@ -1646,18 +1646,18 @@
     {
       "manager": "Nabbo",
       "opponent": "hoo2champ",
-      "W": 7,
+      "W": 8,
       "L": 8,
       "T": 0,
-      "meetings_total": 15
+      "meetings_total": 16
     },
     {
       "manager": "Nfi421",
       "opponent": "Aneesh",
-      "W": 7,
+      "W": 8,
       "L": 7,
       "T": 0,
-      "meetings_total": 14
+      "meetings_total": 15
     },
     {
       "manager": "Nfi421",
@@ -1903,9 +1903,9 @@
       "manager": "Rohit",
       "opponent": "Jaguo",
       "W": 5,
-      "L": 8,
+      "L": 9,
       "T": 0,
-      "meetings_total": 13
+      "meetings_total": 14
     },
     {
       "manager": "Rohit",
@@ -2127,9 +2127,9 @@
       "manager": "hoo2champ",
       "opponent": "Nabbo",
       "W": 8,
-      "L": 7,
+      "L": 8,
       "T": 0,
-      "meetings_total": 15
+      "meetings_total": 16
     },
     {
       "manager": "hoo2champ",
@@ -2424,10 +2424,10 @@
     {
       "manager": "Aryan",
       "opponent": "Mutumbs",
-      "last5_W": 0,
+      "last5_W": 1,
       "last5_L": 3,
       "last5_T": 0,
-      "meetings_considered": 3
+      "meetings_considered": 4
     },
     {
       "manager": "Aryan",
@@ -2616,8 +2616,8 @@
     {
       "manager": "GeneralSod",
       "opponent": "Gmen",
-      "last5_W": 1,
-      "last5_L": 4,
+      "last5_W": 0,
+      "last5_L": 5,
       "last5_T": 0,
       "meetings_considered": 5
     },
@@ -2736,8 +2736,8 @@
     {
       "manager": "Gmen",
       "opponent": "GeneralSod",
-      "last5_W": 4,
-      "last5_L": 1,
+      "last5_W": 5,
+      "last5_L": 0,
       "last5_T": 0,
       "meetings_considered": 5
     },
@@ -3145,9 +3145,9 @@
       "manager": "Mutumbs",
       "opponent": "Aryan",
       "last5_W": 3,
-      "last5_L": 0,
+      "last5_L": 1,
       "last5_T": 0,
-      "meetings_considered": 3
+      "meetings_considered": 4
     },
     {
       "manager": "Mutumbs",
@@ -3360,8 +3360,8 @@
     {
       "manager": "Nabbo",
       "opponent": "hoo2champ",
-      "last5_W": 2,
-      "last5_L": 3,
+      "last5_W": 3,
+      "last5_L": 2,
       "last5_T": 0,
       "meetings_considered": 5
     },
@@ -3840,8 +3840,8 @@
     {
       "manager": "hoo2champ",
       "opponent": "Nabbo",
-      "last5_W": 3,
-      "last5_L": 2,
+      "last5_W": 2,
+      "last5_L": 3,
       "last5_T": 0,
       "meetings_considered": 5
     },
@@ -3963,9 +3963,9 @@
       "manager": "Aneesh",
       "opponent": "Nfi421",
       "W": 7,
-      "L": 7,
+      "L": 8,
       "T": 0,
-      "meetings_total": 14
+      "meetings_total": 15
     },
     {
       "manager": "Aneesh",
@@ -4138,10 +4138,10 @@
     {
       "manager": "Aryan",
       "opponent": "Mutumbs",
-      "W": 0,
+      "W": 1,
       "L": 3,
       "T": 0,
-      "meetings_total": 3
+      "meetings_total": 4
     },
     {
       "manager": "Aryan",
@@ -4226,234 +4226,234 @@
     {
       "manager": "Fawaz",
       "opponent": "Loomnoo",
-      "W": 9,
-      "L": 8,
-      "T": 0,
-      "meetings_total": 17
-    },
-    {
-      "manager": "Fawaz",
-      "opponent": "Mihir D",
-      "W": 1,
-      "L": 1,
-      "T": 0,
-      "meetings_total": 2
-    },
-    {
-      "manager": "Fawaz",
-      "opponent": "Mutumbs",
-      "W": 9,
-      "L": 10,
-      "T": 0,
-      "meetings_total": 19
-    },
-    {
-      "manager": "Fawaz",
-      "opponent": "Nabbo",
-      "W": 6,
-      "L": 7,
-      "T": 0,
-      "meetings_total": 13
-    },
-    {
-      "manager": "Fawaz",
-      "opponent": "Nfi421",
-      "W": 6,
-      "L": 3,
-      "T": 0,
-      "meetings_total": 9
-    },
-    {
-      "manager": "Fawaz",
-      "opponent": "Nihal",
-      "W": 9,
-      "L": 4,
-      "T": 0,
-      "meetings_total": 13
-    },
-    {
-      "manager": "Fawaz",
-      "opponent": "Rohit",
-      "W": 4,
-      "L": 4,
-      "T": 0,
-      "meetings_total": 8
-    },
-    {
-      "manager": "Fawaz",
-      "opponent": "Will",
-      "W": 2,
-      "L": 2,
-      "T": 0,
-      "meetings_total": 4
-    },
-    {
-      "manager": "Fawaz",
-      "opponent": "hoo2champ",
-      "W": 8,
-      "L": 5,
-      "T": 0,
-      "meetings_total": 13
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Aneesh",
-      "W": 5,
-      "L": 5,
-      "T": 0,
-      "meetings_total": 10
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Arpan",
-      "W": 1,
-      "L": 1,
-      "T": 0,
-      "meetings_total": 2
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Aryan",
-      "W": 2,
-      "L": 0,
-      "T": 0,
-      "meetings_total": 2
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Fawaz",
-      "W": 6,
-      "L": 6,
-      "T": 0,
-      "meetings_total": 12
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Gmen",
-      "W": 8,
-      "L": 10,
-      "T": 0,
-      "meetings_total": 18
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Jaguo",
-      "W": 7,
-      "L": 3,
-      "T": 0,
-      "meetings_total": 10
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Loomnoo",
-      "W": 7,
-      "L": 6,
-      "T": 0,
-      "meetings_total": 13
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Mihir D",
-      "W": 2,
-      "L": 1,
-      "T": 0,
-      "meetings_total": 3
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Mutumbs",
-      "W": 6,
-      "L": 6,
-      "T": 0,
-      "meetings_total": 12
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Nabbo",
-      "W": 7,
-      "L": 10,
-      "T": 0,
-      "meetings_total": 17
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Nfi421",
-      "W": 4,
-      "L": 4,
-      "T": 0,
-      "meetings_total": 8
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Nihal",
-      "W": 6,
-      "L": 3,
-      "T": 0,
-      "meetings_total": 9
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Rohit",
-      "W": 5,
-      "L": 3,
-      "T": 0,
-      "meetings_total": 8
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "Will",
-      "W": 1,
-      "L": 1,
-      "T": 0,
-      "meetings_total": 2
-    },
-    {
-      "manager": "GeneralSod",
-      "opponent": "hoo2champ",
-      "W": 9,
-      "L": 10,
-      "T": 0,
-      "meetings_total": 19
-    },
-    {
-      "manager": "Gmen",
-      "opponent": "Aneesh",
-      "W": 6,
-      "L": 4,
-      "T": 0,
-      "meetings_total": 10
-    },
-    {
-      "manager": "Gmen",
-      "opponent": "Arpan",
-      "W": 2,
-      "L": 0,
-      "T": 0,
-      "meetings_total": 2
-    },
-    {
-      "manager": "Gmen",
-      "opponent": "Aryan",
-      "W": 0,
-      "L": 2,
-      "T": 0,
-      "meetings_total": 2
-    },
-    {
-      "manager": "Gmen",
-      "opponent": "Fawaz",
-      "W": 5,
-      "L": 6,
-      "T": 0,
-      "meetings_total": 11
-    },
-    {
-      "manager": "Gmen",
-      "opponent": "GeneralSod",
       "W": 10,
       "L": 8,
       "T": 0,
       "meetings_total": 18
+    },
+    {
+      "manager": "Fawaz",
+      "opponent": "Mihir D",
+      "W": 1,
+      "L": 1,
+      "T": 0,
+      "meetings_total": 2
+    },
+    {
+      "manager": "Fawaz",
+      "opponent": "Mutumbs",
+      "W": 9,
+      "L": 10,
+      "T": 0,
+      "meetings_total": 19
+    },
+    {
+      "manager": "Fawaz",
+      "opponent": "Nabbo",
+      "W": 6,
+      "L": 7,
+      "T": 0,
+      "meetings_total": 13
+    },
+    {
+      "manager": "Fawaz",
+      "opponent": "Nfi421",
+      "W": 6,
+      "L": 3,
+      "T": 0,
+      "meetings_total": 9
+    },
+    {
+      "manager": "Fawaz",
+      "opponent": "Nihal",
+      "W": 9,
+      "L": 4,
+      "T": 0,
+      "meetings_total": 13
+    },
+    {
+      "manager": "Fawaz",
+      "opponent": "Rohit",
+      "W": 4,
+      "L": 4,
+      "T": 0,
+      "meetings_total": 8
+    },
+    {
+      "manager": "Fawaz",
+      "opponent": "Will",
+      "W": 2,
+      "L": 2,
+      "T": 0,
+      "meetings_total": 4
+    },
+    {
+      "manager": "Fawaz",
+      "opponent": "hoo2champ",
+      "W": 8,
+      "L": 5,
+      "T": 0,
+      "meetings_total": 13
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Aneesh",
+      "W": 5,
+      "L": 5,
+      "T": 0,
+      "meetings_total": 10
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Arpan",
+      "W": 1,
+      "L": 1,
+      "T": 0,
+      "meetings_total": 2
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Aryan",
+      "W": 2,
+      "L": 0,
+      "T": 0,
+      "meetings_total": 2
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Fawaz",
+      "W": 6,
+      "L": 6,
+      "T": 0,
+      "meetings_total": 12
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Gmen",
+      "W": 8,
+      "L": 11,
+      "T": 0,
+      "meetings_total": 19
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Jaguo",
+      "W": 7,
+      "L": 3,
+      "T": 0,
+      "meetings_total": 10
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Loomnoo",
+      "W": 7,
+      "L": 6,
+      "T": 0,
+      "meetings_total": 13
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Mihir D",
+      "W": 2,
+      "L": 1,
+      "T": 0,
+      "meetings_total": 3
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Mutumbs",
+      "W": 6,
+      "L": 6,
+      "T": 0,
+      "meetings_total": 12
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Nabbo",
+      "W": 7,
+      "L": 10,
+      "T": 0,
+      "meetings_total": 17
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Nfi421",
+      "W": 4,
+      "L": 4,
+      "T": 0,
+      "meetings_total": 8
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Nihal",
+      "W": 6,
+      "L": 3,
+      "T": 0,
+      "meetings_total": 9
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Rohit",
+      "W": 5,
+      "L": 3,
+      "T": 0,
+      "meetings_total": 8
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "Will",
+      "W": 1,
+      "L": 1,
+      "T": 0,
+      "meetings_total": 2
+    },
+    {
+      "manager": "GeneralSod",
+      "opponent": "hoo2champ",
+      "W": 9,
+      "L": 10,
+      "T": 0,
+      "meetings_total": 19
+    },
+    {
+      "manager": "Gmen",
+      "opponent": "Aneesh",
+      "W": 6,
+      "L": 4,
+      "T": 0,
+      "meetings_total": 10
+    },
+    {
+      "manager": "Gmen",
+      "opponent": "Arpan",
+      "W": 2,
+      "L": 0,
+      "T": 0,
+      "meetings_total": 2
+    },
+    {
+      "manager": "Gmen",
+      "opponent": "Aryan",
+      "W": 0,
+      "L": 2,
+      "T": 0,
+      "meetings_total": 2
+    },
+    {
+      "manager": "Gmen",
+      "opponent": "Fawaz",
+      "W": 5,
+      "L": 6,
+      "T": 0,
+      "meetings_total": 11
+    },
+    {
+      "manager": "Gmen",
+      "opponent": "GeneralSod",
+      "W": 11,
+      "L": 8,
+      "T": 0,
+      "meetings_total": 19
     },
     {
       "manager": "Gmen",
@@ -4618,10 +4618,10 @@
     {
       "manager": "Jaguo",
       "opponent": "Rohit",
-      "W": 9,
+      "W": 10,
       "L": 5,
       "T": 0,
-      "meetings_total": 14
+      "meetings_total": 15
     },
     {
       "manager": "Jaguo",
@@ -4659,9 +4659,9 @@
       "manager": "Loomnoo",
       "opponent": "Fawaz",
       "W": 8,
-      "L": 9,
+      "L": 10,
       "T": 0,
-      "meetings_total": 17
+      "meetings_total": 18
     },
     {
       "manager": "Loomnoo",
@@ -4859,9 +4859,9 @@
       "manager": "Mutumbs",
       "opponent": "Aryan",
       "W": 3,
-      "L": 0,
+      "L": 1,
       "T": 0,
-      "meetings_total": 3
+      "meetings_total": 4
     },
     {
       "manager": "Mutumbs",
@@ -5074,18 +5074,18 @@
     {
       "manager": "Nabbo",
       "opponent": "hoo2champ",
-      "W": 8,
+      "W": 9,
       "L": 8,
       "T": 0,
-      "meetings_total": 16
+      "meetings_total": 17
     },
     {
       "manager": "Nfi421",
       "opponent": "Aneesh",
-      "W": 7,
+      "W": 8,
       "L": 7,
       "T": 0,
-      "meetings_total": 14
+      "meetings_total": 15
     },
     {
       "manager": "Nfi421",
@@ -5331,9 +5331,9 @@
       "manager": "Rohit",
       "opponent": "Jaguo",
       "W": 5,
-      "L": 9,
+      "L": 10,
       "T": 0,
-      "meetings_total": 14
+      "meetings_total": 15
     },
     {
       "manager": "Rohit",
@@ -5555,9 +5555,9 @@
       "manager": "hoo2champ",
       "opponent": "Nabbo",
       "W": 8,
-      "L": 8,
+      "L": 9,
       "T": 0,
-      "meetings_total": 16
+      "meetings_total": 17
     },
     {
       "manager": "hoo2champ",
@@ -5852,10 +5852,10 @@
     {
       "manager": "Aryan",
       "opponent": "Mutumbs",
-      "last5_W": 0,
+      "last5_W": 1,
       "last5_L": 3,
       "last5_T": 0,
-      "meetings_considered": 3
+      "meetings_considered": 4
     },
     {
       "manager": "Aryan",
@@ -6044,8 +6044,8 @@
     {
       "manager": "GeneralSod",
       "opponent": "Gmen",
-      "last5_W": 1,
-      "last5_L": 4,
+      "last5_W": 0,
+      "last5_L": 5,
       "last5_T": 0,
       "meetings_considered": 5
     },
@@ -6164,8 +6164,8 @@
     {
       "manager": "Gmen",
       "opponent": "GeneralSod",
-      "last5_W": 4,
-      "last5_L": 1,
+      "last5_W": 5,
+      "last5_L": 0,
       "last5_T": 0,
       "meetings_considered": 5
     },
@@ -6573,9 +6573,9 @@
       "manager": "Mutumbs",
       "opponent": "Aryan",
       "last5_W": 3,
-      "last5_L": 0,
+      "last5_L": 1,
       "last5_T": 0,
-      "meetings_considered": 3
+      "meetings_considered": 4
     },
     {
       "manager": "Mutumbs",
@@ -6788,8 +6788,8 @@
     {
       "manager": "Nabbo",
       "opponent": "hoo2champ",
-      "last5_W": 2,
-      "last5_L": 3,
+      "last5_W": 3,
+      "last5_L": 2,
       "last5_T": 0,
       "meetings_considered": 5
     },
@@ -7268,8 +7268,8 @@
     {
       "manager": "hoo2champ",
       "opponent": "Nabbo",
-      "last5_W": 3,
-      "last5_L": 2,
+      "last5_W": 2,
+      "last5_L": 3,
       "last5_T": 0,
       "meetings_considered": 5
     },
@@ -8318,6 +8318,84 @@
       "winner": "Rohit",
       "loser": "Aneesh",
       "margin": 8.0,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Fawaz",
+      "homeTeamName": "Loomnoo",
+      "awayScore": 157.28,
+      "homeScore": 72.6,
+      "winner": "Fawaz",
+      "loser": "Loomnoo",
+      "margin": 84.68,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "hoo2champ",
+      "homeTeamName": "Nabbo",
+      "awayScore": 130.58,
+      "homeScore": 136.74,
+      "winner": "Nabbo",
+      "loser": "hoo2champ",
+      "margin": 6.16,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Aryan",
+      "homeTeamName": "Mutumbs",
+      "awayScore": 95.88,
+      "homeScore": 71.14,
+      "winner": "Aryan",
+      "loser": "Mutumbs",
+      "margin": 24.74,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Jaguo",
+      "homeTeamName": "Rohit",
+      "awayScore": 112.84,
+      "homeScore": 86.56,
+      "winner": "Jaguo",
+      "loser": "Rohit",
+      "margin": 26.28,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Gmen",
+      "homeTeamName": "GeneralSod",
+      "awayScore": 90.5,
+      "homeScore": 79.42,
+      "winner": "Gmen",
+      "loser": "GeneralSod",
+      "margin": 11.08,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Nfi421",
+      "homeTeamName": "Aneesh",
+      "awayScore": 107.94,
+      "homeScore": 76.04,
+      "winner": "Nfi421",
+      "loser": "Aneesh",
+      "margin": 31.9,
       "tie": false,
       "game_type": "regular"
     },
@@ -19671,6 +19749,84 @@
       "winner": "Rohit",
       "loser": "Aneesh",
       "margin": 8.0,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Fawaz",
+      "homeTeamName": "Loomnoo",
+      "awayScore": 157.28,
+      "homeScore": 72.6,
+      "winner": "Fawaz",
+      "loser": "Loomnoo",
+      "margin": 84.68,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "hoo2champ",
+      "homeTeamName": "Nabbo",
+      "awayScore": 130.58,
+      "homeScore": 136.74,
+      "winner": "Nabbo",
+      "loser": "hoo2champ",
+      "margin": 6.16,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Aryan",
+      "homeTeamName": "Mutumbs",
+      "awayScore": 95.88,
+      "homeScore": 71.14,
+      "winner": "Aryan",
+      "loser": "Mutumbs",
+      "margin": 24.74,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Jaguo",
+      "homeTeamName": "Rohit",
+      "awayScore": 112.84,
+      "homeScore": 86.56,
+      "winner": "Jaguo",
+      "loser": "Rohit",
+      "margin": 26.28,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Gmen",
+      "homeTeamName": "GeneralSod",
+      "awayScore": 90.5,
+      "homeScore": 79.42,
+      "winner": "Gmen",
+      "loser": "GeneralSod",
+      "margin": 11.08,
+      "tie": false,
+      "game_type": "regular"
+    },
+    {
+      "season": 2026,
+      "week": 14,
+      "awayTeamName": "Nfi421",
+      "homeTeamName": "Aneesh",
+      "awayScore": 107.94,
+      "homeScore": 76.04,
+      "winner": "Nfi421",
+      "loser": "Aneesh",
+      "margin": 31.9,
       "tie": false,
       "game_type": "regular"
     },

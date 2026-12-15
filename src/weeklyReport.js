@@ -135,6 +135,13 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
   const currentWeek=Number(liveData?.current_week||1)
   const recapWeek=Math.max(1,currentWeek-1)
   const previewWeek=Number(selectedWeek||currentWeek)
+  const regularWeeks=Number(liveData?.total_weeks||14)
+  const regularSeasonComplete=recapWeek===regularWeeks
+  const isQuarterfinalPreview=regularSeasonComplete&&previewWeek===regularWeeks+1
+  const bySeed=new Map((liveData?.playoff_picture||[]).map(entry=>[Number(entry.seed),entry.team]))
+  const previewMatchups=(isQuarterfinalPreview
+    ? [[3,6],[4,5]].map(seeds=>seeds.map(seed=>bySeed.get(seed)))
+    : (currentMatchups||[])).filter(pair=>Array.isArray(pair)&&pair[0]&&pair[1]).slice(0,6)
   const season=Number(liveData?.season||2026)
   const log=excelData?.MatchLog_PlayoffIncluded||[]
   const completedLiveGames=Array.from({length:recapWeek},(_,index)=>liveGames(liveData,index+1,season)).flat()
@@ -190,7 +197,9 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
     </div>
     <div style="border-top:4px solid ${C.ink};border-bottom:1px solid ${C.ink};margin-top:10px;padding:7px 0 6px;font-family:Arial,sans-serif;font-size:7px;font-weight:800;color:${C.muted};text-transform:uppercase;">The official league intelligence newspaper</div>
     <div style="font-size:30px;line-height:1.05;font-weight:900;margin-top:15px;">${esc(headlineTeam)} owns Week ${recapWeek}</div>
-    <div style="font-size:10px;line-height:1.4;color:${C.muted};margin-top:7px;">Week ${recapWeek} is in the books. The standings are taking shape, the playoff model is moving, and six Week ${previewWeek} matchups are next.</div>
+    <div style="font-size:10px;line-height:1.4;color:${C.muted};margin-top:7px;">${regularSeasonComplete
+      ? 'The regular season is in the books. The playoff field is set under Blaj’s custom seeding rules.'
+      : `Week ${recapWeek} is in the books. The playoff outlook reflects the latest results.`}</div>
 
     <div style="margin-top:8px;">${section(`Week ${recapWeek} final scores`)}</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0 19px;">
@@ -220,7 +229,7 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
         }).join('')}
       </div>
       <div>
-        ${section(`Playoff outlook | 10k sims | vs Week ${Math.max(1,recapWeek-1)}`)}
+        ${section(`${regularSeasonComplete?'Final playoff field':'Playoff outlook | 10k sims'} | vs Week ${Math.max(1,recapWeek-1)}`)}
         <div style="display:grid;grid-template-columns:1fr 53px 38px 40px 40px;gap:4px;padding-bottom:5px;border-bottom:1px solid ${C.ink};font-family:Arial,sans-serif;font-size:6px;font-weight:900;color:${C.muted};text-transform:uppercase;"><span>Team</span><span style="text-align:right;">Playoff</span><span style="text-align:right;">Change</span><span style="text-align:right;">Bye</span><span style="text-align:right;">Last</span></div>
         ${odds.map(item=>{const team=teams.get(String(item.name||'').toLowerCase());const tiny=Number(item.playoffCount||0)<100?` (${Number(item.playoffCount||0).toLocaleString()})`:'';const sign=item.delta>0?'+':'';return `<div style="height:20px;display:grid;grid-template-columns:1fr 53px 38px 40px 40px;gap:4px;align-items:center;border-bottom:1px solid ${C.line};font-family:Arial,sans-serif;"><strong style="font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(team))}</strong><span style="font-size:6px;text-align:right;font-weight:900;">${pct(item.playoffPct)}${tiny}</span><span style="font-size:6px;text-align:right;color:${item.delta>0?C.green:item.delta<0?C.red:C.muted};">${sign}${item.delta.toFixed(1)}</span><span style="font-size:6px;text-align:right;">${pct(item.byePct)}</span><span style="font-size:6px;text-align:right;">${pct(item.lastPct)}</span></div>`}).join('')}
       </div>
@@ -231,10 +240,11 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
     ${simulationSpotlight?`<div style="margin-top:5px;">${section('Simulation spotlight')}</div><div style="min-height:25px;padding:5px 8px;box-sizing:border-box;border-left:3px solid ${C.green};background:#fffdf8;font-size:6.2px;line-height:1.35;"><strong>${esc(simulationSpotlight.text)}</strong> <span style="font-family:Arial,sans-serif;color:${C.muted};">10,000 deterministic trials.</span></div>`:''}
 
     <div style="margin-top:5px;">${section(`Week ${previewWeek} preview`)}</div>
-    <div style="font-size:18px;font-weight:900;margin-top:4px;margin-bottom:3px;">Six games to watch</div>
+    <div style="font-size:18px;font-weight:900;margin-top:4px;margin-bottom:3px;">${isQuarterfinalPreview?'Blaj playoff quarterfinals':'Games to watch'}</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 28px;">
-      ${(currentMatchups||[]).slice(0,6).map((pair,index)=>{if(!pair||pair.length<2)return'';const rawA=pair[0].team_info||pair[0];const rawB=pair[1].team_info||pair[1];const a=teams.get(String(managerName(rawA)).toLowerCase())||rawA;const b=teams.get(String(managerName(rawB)).toLowerCase())||rawB;const history=matchupHistory(log,managerName(a),managerName(b));const allTime=getH2HRecord(managerName(a),managerName(b));return `<div style="height:54px;padding:3px 0 2px;border-bottom:1px solid ${C.line};box-sizing:border-box;overflow:hidden;"><div style="font-family:Arial,sans-serif;font-size:5.2px;font-weight:900;color:${C.gold};text-transform:uppercase;line-height:1;">Matchup ${index+1}</div><div style="display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:6px;align-items:end;margin-top:2px;"><div style="min-width:0;"><strong style="display:block;font-size:7.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(a))}</strong><span style="font-family:Arial,sans-serif;font-size:5.5px;color:${C.muted};">${Number(a.wins||0)}-${Number(a.losses||0)}</span></div><span style="font-size:5.2px;text-align:center;color:${C.gold};">vs</span><div style="text-align:right;min-width:0;"><strong style="display:block;font-size:7.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(b))}</strong><span style="font-family:Arial,sans-serif;font-size:5.5px;color:${C.muted};">${Number(b.wins||0)}-${Number(b.losses||0)}</span></div></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;font-family:Arial,sans-serif;font-size:5.3px;font-weight:800;line-height:1.1;"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">All-time: ${esc(allTime)}</span><span style="white-space:nowrap;">L5: ${esc(history.lastFiveText)}</span></div>${history.note?`<div style="margin-top:2px;font-family:Arial,sans-serif;font-size:5.2px;line-height:1.1;color:${C.blue};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(history.note)}</div>`:''}</div>`}).join('')}
+      ${previewMatchups.map((pair,index)=>{const rawA=pair[0].team_info||pair[0];const rawB=pair[1].team_info||pair[1];const a=teams.get(String(managerName(rawA)).toLowerCase())||rawA;const b=teams.get(String(managerName(rawB)).toLowerCase())||rawB;const history=matchupHistory(log,managerName(a),managerName(b));const allTime=getH2HRecord(managerName(a),managerName(b));return `<div style="height:54px;padding:3px 0 2px;border-bottom:1px solid ${C.line};box-sizing:border-box;overflow:hidden;"><div style="font-family:Arial,sans-serif;font-size:5.2px;font-weight:900;color:${C.gold};text-transform:uppercase;line-height:1;">Matchup ${index+1}</div><div style="display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:6px;align-items:end;margin-top:2px;"><div style="min-width:0;"><strong style="display:block;font-size:7.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(a))}</strong><span style="font-family:Arial,sans-serif;font-size:5.5px;color:${C.muted};">${Number(a.wins||0)}-${Number(a.losses||0)}</span></div><span style="font-size:5.2px;text-align:center;color:${C.gold};">vs</span><div style="text-align:right;min-width:0;"><strong style="display:block;font-size:7.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(b))}</strong><span style="font-family:Arial,sans-serif;font-size:5.5px;color:${C.muted};">${Number(b.wins||0)}-${Number(b.losses||0)}</span></div></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;font-family:Arial,sans-serif;font-size:5.3px;font-weight:800;line-height:1.1;"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">All-time: ${esc(allTime)}</span><span style="white-space:nowrap;">L5: ${esc(history.lastFiveText)}</span></div>${history.note?`<div style="margin-top:2px;font-family:Arial,sans-serif;font-size:5.2px;line-height:1.1;color:${C.blue};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(history.note)}</div>`:''}</div>`}).join('')}
     </div>
+    ${!previewMatchups.length?`<div style="font-size:8px;color:${C.muted};">Matchups are not available yet.</div>`:''}
     <div style="position:absolute;left:48px;right:48px;bottom:15px;border-top:1px solid ${C.ink};padding-top:6px;display:flex;justify-content:space-between;font-family:Arial,sans-serif;font-size:7px;color:${C.muted};text-transform:uppercase;"><span>Blaj Weekly | Week ${recapWeek}</span><span>One-page portrait edition</span></div>
   `
 
