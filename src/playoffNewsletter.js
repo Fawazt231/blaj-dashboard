@@ -2,6 +2,16 @@ const rounds = ['Quarterfinals', 'Semifinals', 'Final']
 const normalized = name => String(name || '').trim().toLowerCase()
 const points = value => Number(value).toFixed(2)
 
+// One-off notes for the opening 2026 playoff edition, checked against the league archive.
+const opening2026TeamFacts = {
+  Nfi421: 'Scored 432.48 points across three playoff wins in 2024 and took the title by 64.40 points.',
+  hoo2champ: 'The bye sends hoo2champ to the semifinals for the first time since 2020, when a quarterfinal win over Jaguo got them there.',
+  Nabbo: 'Went 6–0 across the 2022 and 2023 playoffs to win back-to-back titles.',
+  Jaguo: 'Reached the final in each of the last two seasons and won the 2025 title.',
+  Rohit: 'Reached the final in one of two previous trips to the playoffs. The 2023 run ended against Nabbo in the title game.',
+  Loomnoo: 'Won the 2021 semifinal by 80.32 points, then scored 133.08 in the championship win.',
+}
+
 export function playoffHeadToHead(log, left, right) {
   const a = normalized(left)
   const b = normalized(right)
@@ -75,10 +85,16 @@ export function buildPlayoffNewsletter({ liveData, log, bracket, matchupScores, 
     }
   }
 
+  const openingTeamFacts = season === 2026 && recapRound === 0
+    ? [...new Set([...byes, ...preview.flatMap(matchup => matchup.teams)].map(manager))]
+        .filter(name => Object.hasOwn(opening2026TeamFacts, name))
+        .map(name => ({ name, fact: opening2026TeamFacts[name] }))
+    : []
+
   return {
     editionWeek: recapRound ? lastRegularWeek + recapRound : firstPlayoffWeek,
     recapLabel: rounds[recapRound - 1],
     previewLabel: rounds[previewRound - 1],
-    results, preview, byes, facts: facts.slice(0, 2),
+    results, preview, byes, facts: facts.slice(0, 2), openingTeamFacts,
   }
 }

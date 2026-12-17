@@ -23,6 +23,7 @@ test('uses the revised Sleeper bracket, excludes consolation and uses playoff-on
   assert.deepEqual(edition.preview.map(row => row.teams.map(team => team.canonical_name)),
     [['Nabbo', 'Jaguo'], ['Rohit', 'Loomnoo']])
   assert.deepEqual(edition.byes.map(team => team.canonical_name), ['Nfi421', 'hoo2champ'])
+  assert.deepEqual(new Set(edition.openingTeamFacts.map(row => row.name)), new Set(teams.map(team => team.canonical_name)))
   assert.match(edition.facts[0], /2024 semifinals by 2.38 points/)
   assert.match(edition.facts[1], /first playoff meeting/)
   assert.deepEqual([playoffHeadToHead(log, 'Nabbo', 'Jaguo').leftWins, edition.preview[0].history.rightWins], [0, 1])
@@ -40,4 +41,5 @@ test('recaps official winners and previews the next round once opponents are set
   assert.equal(edition.results[0].winner.canonical_name, 'Nabbo')
   assert.equal(edition.preview.length, 1)
   assert.equal(edition.byes.length, 0)
+  assert.deepEqual(edition.openingTeamFacts, [])
 })

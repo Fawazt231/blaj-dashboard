@@ -132,7 +132,7 @@ const compactHistoricalMarkup = (context, recapWeek, season) => {
   return `<div style="margin-top:5px;">${section(`Historical context | through Week ${recapWeek}`)}</div><div style="display:grid;grid-template-columns:${historyColumns};gap:20px;">${ranking}${cohorts}</div>${facts.length?`<div style="display:grid;grid-template-columns:repeat(${facts.length},1fr);gap:10px;margin-top:6px;">${facts.map(item=>`<div style="min-height:32px;padding:5px 7px;border-top:2px solid ${C.ink};background:#fffdf8;font-size:5.7px;line-height:1.3;"><strong>${esc(item.text)}</strong></div>`).join('')}</div>`:''}`
 }
 
-const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results, byes, facts }, season) => `
+const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results, byes, facts, openingTeamFacts }, season) => `
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <img src="/league_logo.jpg" alt="Blaj league logo" style="width:48px;height:48px;object-fit:cover;" />
     <div style="font-size:48px;font-weight:900;">BLAJ WEEKLY</div>
@@ -165,6 +165,16 @@ const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results
   ${facts.length ? `
     <div style="margin-top:22px;">${section('Playoff fun facts')}</div>
     ${facts.map(fact => `<div style="font-size:14px;line-height:1.4;padding:8px 10px;margin-bottom:7px;background:#fffdf8;border-left:3px solid ${C.gold};">${esc(fact)}</div>`).join('')}
+  ` : ''}
+  ${openingTeamFacts.length ? `
+    <div style="margin-top:22px;">${section('Six teams, six playoff stories')}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px 20px;">
+      ${openingTeamFacts.map(({ name, fact }) => `
+        <div style="padding:9px 0;border-bottom:1px solid ${C.line};">
+          <div style="font:800 11px Arial;color:${C.gold};">${esc(name)}</div>
+          <div style="font-size:13px;line-height:1.35;margin-top:4px;">${esc(fact)}</div>
+        </div>`).join('')}
+    </div>
   ` : ''}
   <div style="position:absolute;left:48px;right:48px;bottom:15px;border-top:1px solid ${C.ink};padding-top:6px;font:9px Arial;color:${C.muted};">BLAJ WEEKLY · PLAYOFF EDITION</div>
 `
