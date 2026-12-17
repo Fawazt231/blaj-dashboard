@@ -1,0 +1,43 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { buildPlayoffNewsletter, playoffHeadToHead } from './playoffNewsletter.js'
+
+const teams = ['Loomnoo', 'Rohit', 'Nabbo', 'Jaguo', 'hoo2champ', 'Nfi421'].map((canonical_name, index) =>
+  ({ canonical_name, roster_id: index + 1 }))
+const liveData = { season: '2026', total_weeks: 14, standings: teams }
+const bracket = [
+  { r: 1, t1: 3, t2: 4, t2_original: 2 },
+  { r: 1, t1: 2, t2: 1 },
+  { r: 2, t1: 6, t2: null, t2_from: { w: 1 } },
+  { r: 2, t1: 5, t2: null, t2_from: { w: 2 } },
+  { r: 2, p: 5, t1: 1, t2: 4 },
+]
+const game = (game_type, winner = 'Jaguo') => ({
+  game_type, season: 2024, week: 16, awayTeamName: 'Jaguo', homeTeamName: 'Nabbo',
+  winner, awayScore: 107.04, homeScore: 104.66,
+})
+const log = [game('playoff'), game('regular', 'Nabbo')]
+
+test('uses the revised Sleeper bracket, excludes consolation and uses playoff-only history', () => {
+  const edition = buildPlayoffNewsletter({ liveData, bracket, log, completedWeek: 14, matchupScores: [] })
+  assert.deepEqual(edition.preview.map(row => row.teams.map(team => team.canonical_name)),
+    [['Nabbo', 'Jaguo'], ['Rohit', 'Loomnoo']])
+  assert.deepEqual(edition.byes.map(team => team.canonical_name), ['Nfi421', 'hoo2champ'])
+  assert.match(edition.facts[0], /2024 semifinals by 2.38 points/)
+  assert.match(edition.facts[1], /first playoff meeting/)
+  assert.deepEqual([playoffHeadToHead(log, 'Nabbo', 'Jaguo').leftWins, edition.preview[0].history.rightWins], [0, 1])
+})
+
+test('recaps official winners and previews the next round once opponents are set', () => {
+  const updated = bracket.map((game, i) => i === 0 ? { ...game, w: 3 } : i === 2 ? { ...game, t2: 3 } : game)
+  const edition = buildPlayoffNewsletter({
+    liveData, bracket: updated, log, completedWeek: 15,
+    matchupScores: [{ roster_id: 3, points: 101, custom_points: 102 }, { roster_id: 4, points: 100 }],
+  })
+  assert.equal(edition.recapLabel, 'Quarterfinals')
+  assert.equal(edition.previewLabel, 'Semifinals')
+  assert.deepEqual(edition.results[0].scores, [102, 100])
+  assert.equal(edition.results[0].winner.canonical_name, 'Nabbo')
+  assert.equal(edition.preview.length, 1)
+  assert.equal(edition.byes.length, 0)
+})

@@ -3,6 +3,7 @@ import html2canvas from 'html2canvas'
 import { buildLuckHistory, calculateLuckRows, rankLuckRows } from './luckIndex'
 import { buildHistoricalContext, getHeadToHeadWinStreak, mergeCurrentSeasonRegularGames, shouldShowCohortTable } from './historicalContext'
 import { buildSimulationSpotlight } from './simulationSpotlight'
+import { buildPlayoffNewsletter } from './playoffNewsletter'
 
 const C = { ink:'#111827', paper:'#f7f3ea', gold:'#d97706', green:'#047857', playoffBg:'#dcfce7', red:'#b91c1c', blue:'#1d4ed8', muted:'#6b7280', line:'#d6d3d1' }
 const esc = (value = '') => String(value).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;')
@@ -131,19 +132,89 @@ const compactHistoricalMarkup = (context, recapWeek, season) => {
   return `<div style="margin-top:5px;">${section(`Historical context | through Week ${recapWeek}`)}</div><div style="display:grid;grid-template-columns:${historyColumns};gap:20px;">${ranking}${cohorts}</div>${facts.length?`<div style="display:grid;grid-template-columns:repeat(${facts.length},1fr);gap:10px;margin-top:6px;">${facts.map(item=>`<div style="min-height:32px;padding:5px 7px;border-top:2px solid ${C.ink};background:#fffdf8;font-size:5.7px;line-height:1.3;"><strong>${esc(item.text)}</strong></div>`).join('')}</div>`:''}`
 }
 
-export async function downloadWeeklyNewsletter({ liveData, excelData, simResults, currentMatchups, selectedWeek, getH2HRecord }) {
+const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results, byes, facts }, season) => `
+  <div style="display:flex;justify-content:space-between;align-items:center;">
+    <img src="/league_logo.jpg" alt="Blaj league logo" style="width:48px;height:48px;object-fit:cover;" />
+    <div style="font-size:48px;font-weight:900;">BLAJ WEEKLY</div>
+    <div style="font:800 11px Arial;color:${C.gold};">WEEK ${editionWeek} | ${season}</div>
+  </div>
+  <div style="margin-top:12px;">${section('Playoff edition')}</div>
+  <div style="font-size:39px;font-weight:900;line-height:1.1;margin:16px 0 20px;">
+    ${esc((recapLabel && `${recapLabel} recap`) || `${previewLabel} preview`)}
+  </div>
+  ${recapLabel ? section('Playoff results') : ''}
+  ${results.map(({ teams, scores, winner }) => `
+    <div style="padding:11px 0;border-bottom:1px solid ${C.line};">
+      <div style="font-size:18px;font-weight:900;">${esc(teamName(winner))} ${recapLabel === 'Final' ? 'wins the title' : 'advances'}</div>
+      <div style="font:12px Arial;margin-top:5px;">${teams.map((team, index) =>
+        `${esc(teamName(team))}${Number.isFinite(scores[index]) ? ` ${score(scores[index])}` : ''}`).join(' · ')}</div>
+    </div>`).join('')}
+  ${recapLabel && !results.length ? '<p>Final playoff results are pending.</p>' : ''}
+  ${previewLabel ? `
+    <div style="margin-top:22px;">${section(`${previewLabel} matchups`)}</div>
+    ${preview.map(({ teams, history }) => `
+      <div style="padding:12px 0 15px;border-bottom:1px solid ${C.line};">
+        <div style="font-size:20px;font-weight:900;">${esc(teamName(teams[0]))} vs. ${esc(teamName(teams[1]))}</div>
+        <div style="font:800 12px Arial;color:${C.muted};margin-top:6px;">
+          Playoff H2H · ${history.games.length ? `${history.leftWins}–${history.rightWins}${history.games.length > history.leftWins + history.rightWins ? `–${history.games.length - history.leftWins - history.rightWins}` : ''}` : 'First meeting in the league archive'}
+        </div>
+      </div>`).join('')}
+    ${preview.length ? '' : '<p>Playoff matchups are pending.</p>'}
+  ` : ''}
+  ${byes.length ? `<div style="font:12px Arial;padding:12px 0;"><strong>First-round byes</strong> · ${byes.map(team => esc(teamName(team))).join(', ')}</div>` : ''}
+  ${facts.length ? `
+    <div style="margin-top:22px;">${section('Playoff fun facts')}</div>
+    ${facts.map(fact => `<div style="font-size:14px;line-height:1.4;padding:8px 10px;margin-bottom:7px;background:#fffdf8;border-left:3px solid ${C.gold};">${esc(fact)}</div>`).join('')}
+  ` : ''}
+  <div style="position:absolute;left:48px;right:48px;bottom:15px;border-top:1px solid ${C.ink};padding-top:6px;font:9px Arial;color:${C.muted};">BLAJ WEEKLY · PLAYOFF EDITION</div>
+`
+
+async function fetchPlayoffRows(url) {
+  try {
+    const response = await fetch(url)
+    if (response.ok) {
+      const data = await response.json()
+      if (Array.isArray(data)) return data
+    }
+  } catch (error) {
+    console.warn('Could not load Sleeper playoff data', error)
+  }
+  return []
+}
+
+async function saveNewsletter(report, filename) {
+  const shell=document.createElement('div');shell.style.position='absolute';shell.style.left='-10000px';shell.style.top='0';shell.appendChild(report);document.body.appendChild(shell)
+  try{
+    if(document.fonts?.ready)await document.fonts.ready
+    const canvas=await html2canvas(report,{scale:3,backgroundColor:C.paper,useCORS:true,logging:false})
+    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true})
+    pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,210,297,undefined,'FAST')
+    pdf.save(filename)
+  }finally{document.body.removeChild(shell)}
+}
+
+export async function downloadWeeklyNewsletter({ liveData, excelData, simResults, currentMatchups, selectedWeek, getH2HRecord, leagueId }) {
   const currentWeek=Number(liveData?.current_week||1)
   const recapWeek=Math.max(1,currentWeek-1)
-  const previewWeek=Number(selectedWeek||currentWeek)
   const regularWeeks=Number(liveData?.total_weeks||14)
-  const regularSeasonComplete=recapWeek===regularWeeks
-  const isQuarterfinalPreview=regularSeasonComplete&&previewWeek===regularWeeks+1
-  const bySeed=new Map((liveData?.playoff_picture||[]).map(entry=>[Number(entry.seed),entry.team]))
-  const previewMatchups=(isQuarterfinalPreview
-    ? [[3,6],[4,5]].map(seeds=>seeds.map(seed=>bySeed.get(seed)))
-    : (currentMatchups||[])).filter(pair=>Array.isArray(pair)&&pair[0]&&pair[1]).slice(0,6)
+  const completedWeek=Number(liveData?.lineupCompletedWeek ?? recapWeek)
   const season=Number(liveData?.season||2026)
   const log=excelData?.MatchLog_PlayoffIncluded||[]
+  const report=document.createElement('section')
+  report.setAttribute('style',`box-sizing:border-box;width:794px;height:1123px;padding:31px 48px 28px;overflow:hidden;position:relative;background:${C.paper};color:${C.ink};font-family:Georgia,"Times New Roman",serif;`)
+  if (completedWeek >= regularWeeks && leagueId) {
+    const base = `https://api.sleeper.app/v1/league/${leagueId}`
+    const [bracket, matchupScores] = await Promise.all([
+      fetchPlayoffRows(`${base}/winners_bracket`),
+      completedWeek > regularWeeks ? fetchPlayoffRows(`${base}/matchups/${Math.min(completedWeek, regularWeeks + 3)}`) : [],
+    ])
+    const edition = buildPlayoffNewsletter({ liveData, log, bracket, matchupScores, completedWeek })
+    report.innerHTML = playoffMarkup(edition, season)
+    return saveNewsletter(report, `Blaj_Playoffs_Week_${edition.editionWeek}.pdf`)
+  }
+
+  const previewWeek=Number(selectedWeek||currentWeek)
+  const previewMatchups=(currentMatchups||[]).filter(pair=>Array.isArray(pair)&&pair[0]&&pair[1]).slice(0,6)
   const completedLiveGames=Array.from({length:recapWeek},(_,index)=>liveGames(liveData,index+1,season)).flat()
   const contextLog=mergeCurrentSeasonRegularGames(log,completedLiveGames,season)
   const archived=log.filter(game=>Number(game.season)===season&&Number(game.week)===recapWeek)
@@ -187,8 +258,6 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
   const historical=buildHistoricalContext({log:contextLog,recapGames:games,throughWeek:recapWeek,currentSeason:season})
   const simulationSpotlight=buildSimulationSpotlight({liveData,excelData})
 
-  const report=document.createElement('section')
-  report.setAttribute('style',`box-sizing:border-box;width:794px;height:1123px;padding:31px 48px 28px;overflow:hidden;position:relative;background:${C.paper};color:${C.ink};font-family:Georgia,"Times New Roman",serif;`)
   report.innerHTML=`
     <div style="display:grid;grid-template-columns:48px 1fr 95px;align-items:center;gap:12px;">
       <img src="/league_logo.jpg" alt="Blaj league logo" style="width:44px;height:44px;object-fit:cover;"/>
@@ -197,9 +266,7 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
     </div>
     <div style="border-top:4px solid ${C.ink};border-bottom:1px solid ${C.ink};margin-top:10px;padding:7px 0 6px;font-family:Arial,sans-serif;font-size:7px;font-weight:800;color:${C.muted};text-transform:uppercase;">The official league intelligence newspaper</div>
     <div style="font-size:30px;line-height:1.05;font-weight:900;margin-top:15px;">${esc(headlineTeam)} owns Week ${recapWeek}</div>
-    <div style="font-size:10px;line-height:1.4;color:${C.muted};margin-top:7px;">${regularSeasonComplete
-      ? 'The regular season is in the books. The playoff field is set under Blaj’s custom seeding rules.'
-      : `Week ${recapWeek} is in the books. The playoff outlook reflects the latest results.`}</div>
+    <div style="font-size:10px;line-height:1.4;color:${C.muted};margin-top:7px;">Week ${recapWeek} is in the books. The playoff outlook reflects the latest results.</div>
 
     <div style="margin-top:8px;">${section(`Week ${recapWeek} final scores`)}</div>
     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:0 19px;">
@@ -229,7 +296,7 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
         }).join('')}
       </div>
       <div>
-        ${section(`${regularSeasonComplete?'Final playoff field':'Playoff outlook | 10k sims'} | vs Week ${Math.max(1,recapWeek-1)}`)}
+        ${section(`Playoff outlook | 10k sims | vs Week ${Math.max(1,recapWeek-1)}`)}
         <div style="display:grid;grid-template-columns:1fr 53px 38px 40px 40px;gap:4px;padding-bottom:5px;border-bottom:1px solid ${C.ink};font-family:Arial,sans-serif;font-size:6px;font-weight:900;color:${C.muted};text-transform:uppercase;"><span>Team</span><span style="text-align:right;">Playoff</span><span style="text-align:right;">Change</span><span style="text-align:right;">Bye</span><span style="text-align:right;">Last</span></div>
         ${odds.map(item=>{const team=teams.get(String(item.name||'').toLowerCase());const tiny=Number(item.playoffCount||0)<100?` (${Number(item.playoffCount||0).toLocaleString()})`:'';const sign=item.delta>0?'+':'';return `<div style="height:20px;display:grid;grid-template-columns:1fr 53px 38px 40px 40px;gap:4px;align-items:center;border-bottom:1px solid ${C.line};font-family:Arial,sans-serif;"><strong style="font-size:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(team))}</strong><span style="font-size:6px;text-align:right;font-weight:900;">${pct(item.playoffPct)}${tiny}</span><span style="font-size:6px;text-align:right;color:${item.delta>0?C.green:item.delta<0?C.red:C.muted};">${sign}${item.delta.toFixed(1)}</span><span style="font-size:6px;text-align:right;">${pct(item.byePct)}</span><span style="font-size:6px;text-align:right;">${pct(item.lastPct)}</span></div>`}).join('')}
       </div>
@@ -240,7 +307,7 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
     ${simulationSpotlight?`<div style="margin-top:5px;">${section('Simulation spotlight')}</div><div style="min-height:25px;padding:5px 8px;box-sizing:border-box;border-left:3px solid ${C.green};background:#fffdf8;font-size:6.2px;line-height:1.35;"><strong>${esc(simulationSpotlight.text)}</strong> <span style="font-family:Arial,sans-serif;color:${C.muted};">10,000 deterministic trials.</span></div>`:''}
 
     <div style="margin-top:5px;">${section(`Week ${previewWeek} preview`)}</div>
-    <div style="font-size:18px;font-weight:900;margin-top:4px;margin-bottom:3px;">${isQuarterfinalPreview?'Blaj playoff quarterfinals':'Games to watch'}</div>
+    <div style="font-size:18px;font-weight:900;margin-top:4px;margin-bottom:3px;">Games to watch</div>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:0 28px;">
       ${previewMatchups.map((pair,index)=>{const rawA=pair[0].team_info||pair[0];const rawB=pair[1].team_info||pair[1];const a=teams.get(String(managerName(rawA)).toLowerCase())||rawA;const b=teams.get(String(managerName(rawB)).toLowerCase())||rawB;const history=matchupHistory(log,managerName(a),managerName(b));const allTime=getH2HRecord(managerName(a),managerName(b));return `<div style="height:54px;padding:3px 0 2px;border-bottom:1px solid ${C.line};box-sizing:border-box;overflow:hidden;"><div style="font-family:Arial,sans-serif;font-size:5.2px;font-weight:900;color:${C.gold};text-transform:uppercase;line-height:1;">Matchup ${index+1}</div><div style="display:grid;grid-template-columns:minmax(0,1fr) 20px minmax(0,1fr);gap:6px;align-items:end;margin-top:2px;"><div style="min-width:0;"><strong style="display:block;font-size:7.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(a))}</strong><span style="font-family:Arial,sans-serif;font-size:5.5px;color:${C.muted};">${Number(a.wins||0)}-${Number(a.losses||0)}</span></div><span style="font-size:5.2px;text-align:center;color:${C.gold};">vs</span><div style="text-align:right;min-width:0;"><strong style="display:block;font-size:7.5px;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(teamName(b))}</strong><span style="font-family:Arial,sans-serif;font-size:5.5px;color:${C.muted};">${Number(b.wins||0)}-${Number(b.losses||0)}</span></div></div><div style="display:flex;justify-content:space-between;gap:8px;margin-top:2px;font-family:Arial,sans-serif;font-size:5.3px;font-weight:800;line-height:1.1;"><span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">All-time: ${esc(allTime)}</span><span style="white-space:nowrap;">L5: ${esc(history.lastFiveText)}</span></div>${history.note?`<div style="margin-top:2px;font-family:Arial,sans-serif;font-size:5.2px;line-height:1.1;color:${C.blue};white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(history.note)}</div>`:''}</div>`}).join('')}
     </div>
@@ -248,12 +315,5 @@ export async function downloadWeeklyNewsletter({ liveData, excelData, simResults
     <div style="position:absolute;left:48px;right:48px;bottom:15px;border-top:1px solid ${C.ink};padding-top:6px;display:flex;justify-content:space-between;font-family:Arial,sans-serif;font-size:7px;color:${C.muted};text-transform:uppercase;"><span>Blaj Weekly | Week ${recapWeek}</span><span>One-page portrait edition</span></div>
   `
 
-  const shell=document.createElement('div');shell.style.position='absolute';shell.style.left='-10000px';shell.style.top='0';shell.appendChild(report);document.body.appendChild(shell)
-  try{
-    if(document.fonts?.ready)await document.fonts.ready
-    const canvas=await html2canvas(report,{scale:3,backgroundColor:C.paper,useCORS:true,logging:false})
-    const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true})
-    pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,210,297,undefined,'FAST')
-    pdf.save(`Blaj_Weekly_Week_${recapWeek}.pdf`)
-  }finally{document.body.removeChild(shell)}
+  return saveNewsletter(report, `Blaj_Weekly_Week_${recapWeek}.pdf`)
 }

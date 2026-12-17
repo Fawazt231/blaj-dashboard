@@ -1687,7 +1687,8 @@ export default function App() {
         simCount,
         currentMatchups,
         selectedWeek,
-        getH2HRecord
+        getH2HRecord,
+        leagueId: '1389388845572702208'
       })
       setCopiedToast('pdf')
       setTimeout(() => setCopiedToast(null), 2500)
