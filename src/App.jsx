@@ -31,6 +31,7 @@ import { calculateLuckRows } from './luckIndex'
 import { buildProjectionLookup, buildProjectionTeamLookup, projectedLineupTotal } from './sleeperProjections'
 import SimulationExplorer from './SimulationExplorer'
 import LineupReview from './LineupReview'
+import RegularSeasonReports from './RegularSeasonReports'
 import PlayoffOddsChart from './PlayoffOddsChart'
 import { collectCompletedWeeklyScores } from './simulationInputs'
 
@@ -57,7 +58,8 @@ const SHEET_LABEL_MAP = {
   'H2H_AllTime': 'H2H All-Time',
   'H2H_Last5': 'H2H Last 5',
   'DraftHistory': 'Draft History',
-  'MatchLog': 'Match Log'
+  'MatchLog': 'Match Log',
+  'RegularSeasonReports': 'Regular Season Reports'
 }
 
 const generateFunFacts = (excelData) => {
@@ -1710,6 +1712,8 @@ export default function App() {
     sheetKeys.splice(2, 0, 'Top10_Seasons')
   }
 
+  sheetKeys.push('RegularSeasonReports')
+
   const handleSort = (col) => {
     if (sortColumn === col) {
       setSortDirection(sortDirection === 'asc' ? 'desc' : 'asc')
@@ -2471,6 +2475,7 @@ export default function App() {
               </div>
             </div>
 
+            {excelSheet === 'RegularSeasonReports' ? <RegularSeasonReports /> : <>
             {/* TOP 10 SEASONS SUB-TOGGLE */}
             {excelSheet === 'Top10_Seasons' && (
               <div style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', alignItems: 'center' }}>
@@ -2751,6 +2756,7 @@ export default function App() {
             ) : (
               <p style={{ color: 'var(--text-muted)', padding: '1rem' }}>No data matches your filter criteria.</p>
             )}
+            </>}
           </div>
         </main>
       )}

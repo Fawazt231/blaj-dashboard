@@ -1048,3 +1048,50 @@ body {
     grid-column: auto;
   }
 }
+
+.season-report-list {
+  list-style: none;
+  display: grid;
+  gap: .75rem;
+}
+
+.season-report-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1rem 1.15rem;
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-lg);
+  background: var(--bg-primary);
+}
+
+.season-report-list h2 {
+  font-size: 1rem;
+  line-height: 1.4;
+}
+
+.season-report-list p {
+  color: var(--text-muted);
+  font-size: .84rem;
+}
+
+.season-report-list a {
+  display: inline-flex;
+  gap: .5rem;
+  align-items: center;
+  padding: .45rem .8rem;
+  border: 1px solid var(--accent-amber);
+  border-radius: var(--radius-md);
+  color: var(--accent-purple);
+  font-size: .84rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.season-report-list a:hover,
+.season-report-list a:focus-visible {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
