@@ -132,7 +132,7 @@ const compactHistoricalMarkup = (context, recapWeek, season) => {
   return `<div style="margin-top:5px;">${section(`Historical context | through Week ${recapWeek}`)}</div><div style="display:grid;grid-template-columns:${historyColumns};gap:20px;">${ranking}${cohorts}</div>${facts.length?`<div style="display:grid;grid-template-columns:repeat(${facts.length},1fr);gap:10px;margin-top:6px;">${facts.map(item=>`<div style="min-height:32px;padding:5px 7px;border-top:2px solid ${C.ink};background:#fffdf8;font-size:5.7px;line-height:1.3;"><strong>${esc(item.text)}</strong></div>`).join('')}</div>`:''}`
 }
 
-const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results, byes, facts, openingTeamFacts }, season) => `
+const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results, byes, facts, openingTeamFacts, pendingBracket }, season) => `
   <div style="display:flex;justify-content:space-between;align-items:center;">
     <img src="/league_logo.jpg" alt="Blaj league logo" style="width:48px;height:48px;object-fit:cover;" />
     <div style="font-size:48px;font-weight:900;">BLAJ WEEKLY</div>
@@ -150,6 +150,8 @@ const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results
         `${esc(teamName(team))}${Number.isFinite(scores[index]) ? ` ${score(scores[index])}` : ''}`).join(' · ')}</div>
     </div>`).join('')}
   ${recapLabel && !results.length ? '<p>Final playoff results are pending.</p>' : ''}
+  ${pendingBracket ? `<div style="font:11px Arial;color:${C.muted};margin-top:10px;">Advancing teams based on finalized scores. Sleeper’s bracket update is pending.</div>` : ''}
+
   ${previewLabel ? `
     <div style="margin-top:22px;">${section(`${previewLabel} matchups`)}</div>
     ${preview.map(({ teams, history }) => `

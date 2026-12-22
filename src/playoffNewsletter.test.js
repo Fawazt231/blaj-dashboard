@@ -43,3 +43,24 @@ test('recaps official winners and previews the next round once opponents are set
   assert.equal(edition.byes.length, 0)
   assert.deepEqual(edition.openingTeamFacts, [])
 })
+
+test('uses finalized unequal scores to resolve pending bracket winners and next-round opponents', () => {
+  const pending = bracket.map((game, index) => ({ ...game, m: index + 1 }))
+  const matchupScores = [
+    { roster_id: 3, matchup_id: 1, points: 105.34 },
+    { roster_id: 4, matchup_id: 1, points: 107.50 },
+    { roster_id: 2, matchup_id: 2, points: 134.90 },
+    { roster_id: 1, matchup_id: 2, points: 97.24 },
+  ]
+  const args = { liveData, bracket: pending, log, matchupScores }
+  assert.equal(buildPlayoffNewsletter({ ...args, completedWeek: 14 }).results.length, 0)
+  const edition = buildPlayoffNewsletter({ ...args, completedWeek: 15 })
+  assert.deepEqual(edition.results.map(result => result.winner.canonical_name), ['Jaguo', 'Rohit'])
+  assert.deepEqual(edition.preview.map(row => row.teams.map(team => team.canonical_name)),
+    [['Nfi421', 'Jaguo'], ['hoo2champ', 'Rohit']])
+  assert.equal(edition.pendingBracket, true)
+  const tied = matchupScores.map(row => row.roster_id === 3 ? { ...row, points: 107.50 } : row)
+  const tiedEdition = buildPlayoffNewsletter({ ...args, matchupScores: tied, completedWeek: 15 })
+  assert.equal(tiedEdition.results.length, 1)
+  assert.equal(tiedEdition.preview.length, 1)
+})

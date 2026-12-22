@@ -40,22 +40,36 @@ export function buildPlayoffNewsletter({ liveData, log, bracket, matchupScores, 
   const pair = game => [byId.get(Number(game.t1)), byId.get(Number(game.t2))]
   const previousPlayoffs = log.filter(game => game.game_type === 'playoff' && (Number(game.season) < season ||
     (Number(game.season) === season && Number(game.week) <= completedWeek)))
-  const pastScores = new Map(matchupScores.map(row => [Number(row.roster_id), row.custom_points ?? row.points]))
-  const results = recapRound < 1 ? [] : officialGames.filter(game => game.r === recapRound && game.w != null)
+  const matchupByRoster = new Map(matchupScores.map(row => [Number(row.roster_id), row]))
+  const results = recapRound < 1 ? [] : officialGames.filter(game => game.r === recapRound)
     .flatMap(game => {
       const teams = pair(game)
-      const winner = byId.get(Number(game.w))
-      if (teams.some(team => !team) || !winner) return []
+      if (teams.some(team => !team)) return []
       const archived = playoffHeadToHead(previousPlayoffs, ...teams.map(manager)).games.find(entry =>
         Number(entry.season) === season && Number(entry.week) === lastRegularWeek + recapRound)
-      const scores = teams.map(team => pastScores.get(Number(team.roster_id)) ??
-        (archived && (normalized(archived.awayTeamName) === normalized(manager(team)) ? archived.awayScore : archived.homeScore)))
-      return [{ teams, winner, scores }]
+      const matchupRows = teams.map(team => matchupByRoster.get(Number(team.roster_id)))
+      const scores = teams.map((team, index) => {
+        const row = matchupRows[index]
+        return row?.custom_points ?? row?.points ??
+          (archived && (normalized(archived.awayTeamName) === normalized(manager(team)) ? archived.awayScore : archived.homeScore))
+      })
+      const officialWinner = byId.get(Number(game.w))
+      const verifiedPair = matchupRows.every(row => row?.matchup_id != null) &&
+        matchupRows[0].matchup_id === matchupRows[1].matchup_id
+      const scoreWinner = scores.every(Number.isFinite) && scores[0] !== scores[1] && (verifiedPair || archived)
+        ? teams[scores[0] > scores[1] ? 0 : 1] : undefined
+      const winner = officialWinner || scoreWinner
+      if (!winner) return []
+      return [{ matchId: game.m, teams, winner, scores, official: Boolean(officialWinner) }]
     })
+  const winnersByMatch = new Map(results.filter(result => result.matchId != null)
+    .map(result => [Number(result.matchId), result.winner]))
   const preview = officialGames.filter(game => game.r === previewRound).flatMap(game => {
-    const teams = pair(game)
+    const teams = ['t1', 't2'].map(slot => byId.get(Number(game[slot])) ??
+      winnersByMatch.get(Number(game[`${slot}_from`]?.w)))
     if (teams.some(team => !team)) return []
-    return [{ teams, history: playoffHeadToHead(previousPlayoffs, ...teams.map(manager)) }]
+    return [{ teams, history: playoffHeadToHead(previousPlayoffs, ...teams.map(manager)),
+      pendingBracket: pair(game).some(team => !team) }]
   })
 
   const byes = recapRound === 0 ? officialGames.filter(game => game.r === 2).flatMap(game =>
@@ -96,5 +110,6 @@ export function buildPlayoffNewsletter({ liveData, log, bracket, matchupScores, 
     recapLabel: rounds[recapRound - 1],
     previewLabel: rounds[previewRound - 1],
     results, preview, byes, facts: facts.slice(0, 2), openingTeamFacts,
+    pendingBracket: results.some(result => !result.official) || preview.some(matchup => matchup.pendingBracket),
   }
 }
