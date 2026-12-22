@@ -249,14 +249,12 @@ def update_playoff_odds_history(live_data):
     with open(history_path, "r") as stream:
         history_data = json.load(stream)
     season = str(live_data.get("season"))
-    completed_week = max(1, int(live_data.get("current_week", 1)) - 1)
-    odds_history = {"season": season, "snapshots": {}}
-    if os.path.exists(odds_path):
-        with open(odds_path, "r") as stream:
-            existing = json.load(stream)
-        if str(existing.get("season")) == season:
-            odds_history = existing
-    snapshots = odds_history.setdefault("snapshots", {})
+    # Qualification odds end when the regular season ends, even while the
+    # live dashboard advances through the playoff rounds.
+    completed_week = min(int(live_data.get("total_weeks", 14)),
+                         max(1, int(live_data.get("current_week", 1)) - 1))
+    snapshots = {}
+    odds_history = {"season": season, "snapshots": snapshots}
     for week in range(1, completed_week + 1):
         key = str(week)
         # Rebuild every checkpoint with the current model so the report's
@@ -312,12 +310,17 @@ def build_full_history():
         users = sleeper_get(f"https://api.sleeper.app/v1/league/{curr_id}/users").json()
         rosters = sleeper_get(f"https://api.sleeper.app/v1/league/{curr_id}/rosters").json()
         playoff_start_week = l_res.get("settings", {}).get("playoff_week_start", 15)
+        # Keep partial scores from the active season out of the record book.
+        completed_limit = (int(l_res["settings"].get("last_scored_leg") or 0)
+                           if curr_id == CURRENT_LEAGUE_ID else None)
         
         user_map = {u["user_id"]: get_canonical(u.get("display_name") or u.get("username"), season) for u in users}
         roster_map = {r["roster_id"]: user_map.get(r.get("owner_id"), "Unknown") for r in rosters}
         
         # A. Regular Season Games (Weeks 1 to playoff_start_week - 1)
         for wk in range(1, playoff_start_week):
+            if completed_limit is not None and wk > completed_limit:
+                break
             res = sleeper_get(f"https://api.sleeper.app/v1/league/{curr_id}/matchups/{wk}")
             if res.status_code != 200: continue
             matchups = res.json()
@@ -363,6 +366,8 @@ def build_full_history():
                     
                 r_num = b_match.get("r", 1)
                 wk = playoff_start_week + (r_num - 1)
+                if completed_limit is not None and wk > completed_limit:
+                    continue
                 
                 # Fetch week scores
                 w_res = sleeper_get(f"https://api.sleeper.app/v1/league/{curr_id}/matchups/{wk}")
@@ -384,6 +389,11 @@ def build_full_history():
                 
                 w_rid = b_match.get("w")
                 l_rid = b_match.get("l")
+                if completed_limit is not None and not w_rid:
+                    same_matchup = (mA[0].get("matchup_id") is not None and
+                                    mA[0]["matchup_id"] == mB[0].get("matchup_id"))
+                    if not same_matchup or pA == pB:
+                        continue
                 winner = roster_map.get(w_rid) if w_rid else (nA if pA > pB else nB)
                 loser = roster_map.get(l_rid) if l_rid else (nB if pA > pB else nA)
                 is_champ = (b_match.get("p") == 1)
