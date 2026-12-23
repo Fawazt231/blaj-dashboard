@@ -82,7 +82,8 @@ export function buildPlayoffNewsletter({ liveData, log, bracket, matchupScores, 
       const winner = teams.find(team => normalized(manager(team)) === normalized(latest.winner))
       if (winner) {
         const margin = Math.abs(Number(latest.awayScore) - Number(latest.homeScore))
-        return [`In their last playoff meeting, ${display(winner)} won the ${latest.season} ${archivedRound(latest).toLowerCase()} by ${points(margin)} points.`]
+        const opponent = teams.find(team => team !== winner)
+        return [`${manager(winner)} beat upcoming opponent ${manager(opponent)} by ${points(margin)} points in their last playoff meeting, the ${latest.season} ${archivedRound(latest).toLowerCase()}.`]
       }
     }
     if (!history.games.length) return [`${display(teams[0])} and ${display(teams[1])} have their first playoff meeting in the league archive.`]
