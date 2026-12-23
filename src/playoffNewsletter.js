@@ -1,3 +1,5 @@
+import { buildPlayoffHistoricalContext } from './playoffHistoricalContext.js'
+
 const rounds = ['Quarterfinals', 'Semifinals', 'Final']
 const normalized = name => String(name || '').trim().toLowerCase()
 const points = value => Number(value).toFixed(2)
@@ -105,11 +107,14 @@ export function buildPlayoffNewsletter({ liveData, log, bracket, matchupScores, 
         .map(name => ({ name, fact: opening2026TeamFacts[name] }))
     : []
 
+  const historic = buildPlayoffHistoricalContext({ archive: previousPlayoffs, results, season,
+    week: lastRegularWeek + recapRound, round: recapRound, preview })
+
   return {
     editionWeek: recapRound ? lastRegularWeek + recapRound : firstPlayoffWeek,
     recapLabel: rounds[recapRound - 1],
     previewLabel: rounds[previewRound - 1],
-    results, preview, byes, facts: facts.slice(0, 2), openingTeamFacts,
+    results, preview, byes, facts: [...facts.slice(0, 2), ...historic.additionalFacts], openingTeamFacts, historic,
     pendingBracket: results.some(result => !result.official) || preview.some(matchup => matchup.pendingBracket),
   }
 }
