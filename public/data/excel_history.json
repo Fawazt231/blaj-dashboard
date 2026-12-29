@@ -38,7 +38,7 @@
       "highest_score": 169.2,
       "lowest_score": 46.76,
       "week1_record": "7-3-0",
-      "playoff_appearances": 6
+      "playoff_appearances": 7
     },
     {
       "manager": "GeneralSod",
@@ -58,7 +58,7 @@
       "highest_score": 158.42,
       "lowest_score": 52.02,
       "week1_record": "5-3-0",
-      "playoff_appearances": 2
+      "playoff_appearances": 3
     },
     {
       "manager": "Rohit",
@@ -163,6 +163,17 @@
   ],
   "PlayoffSummary": [
     {
+      "manager": "Jaguo",
+      "playoff_appearances": 5,
+      "playoff_games": 10,
+      "playoff_wins": 8,
+      "playoff_losses": 2,
+      "playoff_win_pct": 0.8,
+      "round2_appearances": 4,
+      "championship_appearances": 3,
+      "championship_wins": 2
+    },
+    {
       "manager": "Nabbo",
       "playoff_appearances": 6,
       "playoff_games": 12,
@@ -171,17 +182,6 @@
       "playoff_win_pct": 0.6667,
       "round2_appearances": 4,
       "championship_appearances": 2,
-      "championship_wins": 2
-    },
-    {
-      "manager": "Jaguo",
-      "playoff_appearances": 5,
-      "playoff_games": 9,
-      "playoff_wins": 7,
-      "playoff_losses": 2,
-      "playoff_win_pct": 0.7778,
-      "round2_appearances": 3,
-      "championship_appearances": 3,
       "championship_wins": 2
     },
     {
@@ -230,12 +230,12 @@
     },
     {
       "manager": "Nfi421",
-      "playoff_appearances": 2,
-      "playoff_games": 5,
+      "playoff_appearances": 3,
+      "playoff_games": 6,
       "playoff_wins": 4,
-      "playoff_losses": 1,
-      "playoff_win_pct": 0.8,
-      "round2_appearances": 2,
+      "playoff_losses": 2,
+      "playoff_win_pct": 0.6667,
+      "round2_appearances": 3,
       "championship_appearances": 1,
       "championship_wins": 1
     },
@@ -253,12 +253,23 @@
     {
       "manager": "Rohit",
       "playoff_appearances": 3,
-      "playoff_games": 4,
+      "playoff_games": 5,
       "playoff_wins": 2,
-      "playoff_losses": 2,
-      "playoff_win_pct": 0.5,
-      "round2_appearances": 1,
+      "playoff_losses": 3,
+      "playoff_win_pct": 0.4,
+      "round2_appearances": 2,
       "championship_appearances": 1,
+      "championship_wins": 0
+    },
+    {
+      "manager": "hoo2champ",
+      "playoff_appearances": 7,
+      "playoff_games": 8,
+      "playoff_wins": 2,
+      "playoff_losses": 6,
+      "playoff_win_pct": 0.25,
+      "round2_appearances": 2,
+      "championship_appearances": 0,
       "championship_wins": 0
     },
     {
@@ -280,17 +291,6 @@
       "playoff_losses": 3,
       "playoff_win_pct": 0.25,
       "round2_appearances": 2,
-      "championship_appearances": 0,
-      "championship_wins": 0
-    },
-    {
-      "manager": "hoo2champ",
-      "playoff_appearances": 6,
-      "playoff_games": 7,
-      "playoff_wins": 1,
-      "playoff_losses": 6,
-      "playoff_win_pct": 0.1429,
-      "round2_appearances": 1,
       "championship_appearances": 0,
       "championship_wins": 0
     },
@@ -382,9 +382,9 @@
     {
       "season": 2026,
       "manager": "hoo2champ",
-      "avg_points_per_game": 120.42,
-      "total_points": 1685.86,
-      "games_played": 14
+      "avg_points_per_game": 119.95,
+      "total_points": 1799.22,
+      "games_played": 15
     },
     {
       "season": 2024,
@@ -4602,10 +4602,10 @@
     {
       "manager": "Jaguo",
       "opponent": "Nfi421",
-      "W": 8,
+      "W": 9,
       "L": 9,
       "T": 0,
-      "meetings_total": 17
+      "meetings_total": 18
     },
     {
       "manager": "Jaguo",
@@ -5123,9 +5123,9 @@
       "manager": "Nfi421",
       "opponent": "Jaguo",
       "W": 9,
-      "L": 8,
+      "L": 9,
       "T": 0,
-      "meetings_total": 17
+      "meetings_total": 18
     },
     {
       "manager": "Nfi421",
@@ -5379,9 +5379,9 @@
       "manager": "Rohit",
       "opponent": "hoo2champ",
       "W": 3,
-      "L": 5,
+      "L": 6,
       "T": 0,
-      "meetings_total": 8
+      "meetings_total": 9
     },
     {
       "manager": "Will",
@@ -5578,10 +5578,10 @@
     {
       "manager": "hoo2champ",
       "opponent": "Rohit",
-      "W": 5,
+      "W": 6,
       "L": 3,
       "T": 0,
-      "meetings_total": 8
+      "meetings_total": 9
     },
     {
       "manager": "hoo2champ",
@@ -8428,6 +8428,36 @@
       "game_type": "playoff",
       "is_championship": false,
       "round": 1
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "awayTeamName": "Nfi421",
+      "homeTeamName": "Jaguo",
+      "awayScore": 86.44,
+      "homeScore": 98.48,
+      "winner": "Jaguo",
+      "loser": "Nfi421",
+      "margin": 12.04,
+      "tie": false,
+      "game_type": "playoff",
+      "is_championship": false,
+      "round": 2
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "awayTeamName": "hoo2champ",
+      "homeTeamName": "Rohit",
+      "awayScore": 113.36,
+      "homeScore": 86.48,
+      "winner": "hoo2champ",
+      "loser": "Rohit",
+      "margin": 26.88,
+      "tie": false,
+      "game_type": "playoff",
+      "is_championship": false,
+      "round": 2
     },
     {
       "season": 2025,
@@ -19889,6 +19919,36 @@
       "game_type": "playoff",
       "is_championship": false,
       "round": 1
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "awayTeamName": "Nfi421",
+      "homeTeamName": "Jaguo",
+      "awayScore": 86.44,
+      "homeScore": 98.48,
+      "winner": "Jaguo",
+      "loser": "Nfi421",
+      "margin": 12.04,
+      "tie": false,
+      "game_type": "playoff",
+      "is_championship": false,
+      "round": 2
+    },
+    {
+      "season": 2026,
+      "week": 16,
+      "awayTeamName": "hoo2champ",
+      "homeTeamName": "Rohit",
+      "awayScore": 113.36,
+      "homeScore": 86.48,
+      "winner": "hoo2champ",
+      "loser": "Rohit",
+      "margin": 26.88,
+      "tie": false,
+      "game_type": "playoff",
+      "is_championship": false,
+      "round": 2
     },
     {
       "season": 2025,
