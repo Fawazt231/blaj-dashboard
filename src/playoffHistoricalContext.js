@@ -66,6 +66,50 @@ function championshipMilestones(games, season, preview) {
   return facts
 }
 
+function eliminationFacts(games, season, week, round, results) {
+  const namedScores = new Map()
+  for (const game of games) {
+    for (const side of ['away', 'home']) {
+      const name = game[side + 'TeamName']
+      const key = `${game.season}|${name}`
+      if (!namedScores.has(key)) namedScores.set(key, [])
+      namedScores.get(key).push({ week: Number(game.week), score: Number(game[side + 'Score']), name, season: Number(game.season) })
+    }
+  }
+  const declines = [...namedScores.values()].flatMap(scores => {
+    scores.sort((a, b) => a.week - b.week)
+    return scores.slice(1).flatMap((score, index) => {
+      const prior = scores[index]
+      return score.week === prior.week + 1
+        ? [{ ...score, prior: prior.score, delta: Math.round((prior.score-score.score)*100)/100 }]
+        : []
+    })
+  })
+  const facts = []
+  for (const result of results) {
+    const name = result.teams.find(team => team.canonical_name !== result.winner.canonical_name)?.canonical_name
+    if (!name) continue
+    const winner = result.winner.canonical_name
+    const losses = games.filter(game => game.loser === name)
+    const consecutiveElimination = losses.some(game => Number(game.season) === season-1 &&
+      roundOf(game) === round && game.winner === winner)
+    if (consecutiveElimination) {
+      const onlyOpponent = losses.length >= 2 && losses.every(game => game.winner === winner)
+      facts.push(onlyOpponent
+        ? `${winner} has eliminated ${name} in back-to-back ${roundName(round)}s. ${losses.length === 2 ? 'Both' : 'All ' + countText(losses.length)} of ${name}'s career playoff losses came against ${winner}.`
+        : `${winner} has eliminated ${name} in back-to-back ${roundName(round)}s (${season-1}–${season}).`)
+    }
+    const decline = declines.find(score => score.name === name && score.season === season && score.week === week)
+    if (decline?.delta > 0) {
+      const rank = 1 + declines.filter(score => score.delta > decline.delta).length
+      if (rank <= 3 && declines.length >= 10) {
+        facts.push(`${name}'s ${decline.delta.toFixed(2)}-point decline (${decline.prior.toFixed(2)} to ${decline.score.toFixed(2)}) was the ${['','largest','second-largest','third-largest'][rank]} week-to-week playoff scoring drop in Blaj history.`)
+      }
+    }
+  }
+  return facts
+}
+
 function roundAverageFact(games, season, round) {
   const bySeason = new Map()
   for (const game of games.filter(game => roundOf(game) === round)) {
@@ -201,5 +245,6 @@ export function buildPlayoffHistoricalContext({ archive, results, season, week, 
   }) : []
   const milestoneFacts = round === 2 && preview.length ? championshipMilestones(games, season, preview) : []
   const averageFact = round > 0 && results.length ? roundAverageFact(games, season, round) : ''
-  return { tables, resumes, archivedGames: games.length, additionalFacts, milestoneFacts, averageFact }
+  const losingTeamFacts = eliminationFacts(games, season, week, round, results)
+  return { tables, resumes, archivedGames: games.length, additionalFacts, milestoneFacts, averageFact, losingTeamFacts }
 }

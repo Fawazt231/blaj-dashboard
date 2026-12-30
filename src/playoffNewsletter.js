@@ -115,7 +115,7 @@ export function buildPlayoffNewsletter({ liveData, log, bracket, matchupScores, 
     editionWeek: recapRound ? lastRegularWeek + recapRound : firstPlayoffWeek,
     recapLabel: rounds[recapRound - 1],
     previewLabel: rounds[previewRound - 1],
-    results, preview, byes, facts: [...historic.milestoneFacts, ...facts.slice(0, 2), ...historic.additionalFacts].filter(Boolean), openingTeamFacts, historic,
+    results, preview, byes, facts: [...historic.milestoneFacts, ...historic.losingTeamFacts, ...facts.slice(0, 2), ...historic.additionalFacts].filter(Boolean), openingTeamFacts, historic,
     pendingBracket: results.some(result => !result.official) || preview.some(matchup => matchup.pendingBracket),
   }
 }

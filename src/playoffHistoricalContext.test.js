@@ -50,3 +50,20 @@ test('championship preview recognizes a record consecutive run and counts the pe
   assert.equal(context.resumes.find(t=>t.name==='A').finals,4)
   assert.equal(context.resumes.find(t=>t.name==='B').finals,2)
 })
+
+test('includes elimination histories and historically notable scoring declines for losing teams', () => {
+  const prior = Array.from({ length: 10 }, (_, i) => [
+    playoff(2016+i,'C','D',1,115+i,90,14),
+    playoff(2016+i,'C','D',2,105+i,90,15),
+  ]).flat()
+  const archive = [
+    ...prior,
+    playoff(2025,'A','B',2,90,100),
+    playoff(2026,'A','D',1,140,100),
+  ]
+  const results = [{ teams: [team('A'),team('B')], winner: team('B'), scores: [90,100] }]
+  const context = buildPlayoffHistoricalContext({ archive, results, season: 2026, week: 16, round: 2, preview: [] })
+  assert.match(context.losingTeamFacts[0], /B has eliminated A in back-to-back semifinals/)
+  assert.match(context.losingTeamFacts[0], /Both of A's career playoff losses/)
+  assert.match(context.losingTeamFacts[1], /50.00-point decline.*largest week-to-week playoff scoring drop/)
+})

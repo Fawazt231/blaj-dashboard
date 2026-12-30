@@ -132,16 +132,21 @@ const compactHistoricalMarkup = (context, recapWeek, season) => {
   return `<div style="margin-top:5px;">${section(`Historical context | through Week ${recapWeek}`)}</div><div style="display:grid;grid-template-columns:${historyColumns};gap:20px;">${ranking}${cohorts}</div>${facts.length?`<div style="display:grid;grid-template-columns:repeat(${facts.length},1fr);gap:10px;margin-top:6px;">${facts.map(item=>`<div style="min-height:32px;padding:5px 7px;border-top:2px solid ${C.ink};background:#fffdf8;font-size:5.7px;line-height:1.3;"><strong>${esc(item.text)}</strong></div>`).join('')}</div>`:''}`
 }
 
-const playoffHistoryMarkup = ({ tables, resumes, archivedGames, averageFact }) => `
+const playoffHistoryMarkup = ({ tables, resumes, archivedGames, averageFact }) => {
+  const compact = tables.length === 1 && resumes.length > 0 && resumes.length <= 2
+  const columns = compact ? 'minmax(0,1fr) 58px 58px 46px 36px' : '1fr repeat(4,104px)'
+  return `
+  <div style="display:grid;grid-template-columns:${compact ? '1fr 1fr' : '1fr'};gap:${compact ? '18px' : '0'};">
   ${tables.length || averageFact ? `
-    <div style="margin-top:16px;">${section('Playoff record book')}</div>
+    <div style="min-width:0;margin-top:16px;">
+    ${section('Playoff record book')}
     ${averageFact ? `<div style="font-size:12px;line-height:1.3;margin:0 0 9px;color:${C.ink};"><strong>${esc(averageFact)}</strong></div>` : ''}
-    <div style="display:grid;grid-template-columns:repeat(${tables.length},minmax(0,1fr));gap:18px;">
+    <div style="display:grid;grid-template-columns:repeat(${Math.max(1,tables.length)},minmax(0,1fr));gap:18px;">
       ${tables.map(table => `
         <div style="min-width:0;">
           <div style="font-size:15px;font-weight:900;">${esc(table.title)}</div>
           <div style="font:10px Arial;color:${C.muted};margin:3px 0 6px;">Top five of ${table.size} archived ${table.measure === 'Margin' ? 'games' : 'scores'}</div>
-          <div style="display:grid;grid-template-columns:15px minmax(0,1fr) 68px 44px;gap:5px;font:800 9px Arial;color:${C.muted};padding:3px 0;border-bottom:1px solid ${C.ink};">
+          <div style="display:grid;grid-template-columns:15px minmax(0,1fr) 68px 44px;gap:5px;align-items:end;font:800 9px Arial;color:${C.muted};padding:3px 0;border-bottom:1px solid ${C.ink};">
             <span>#</span><span>${table.measure === 'Margin' ? 'MATCHUP' : 'MANAGER'}</span><span>YEAR / ROUND</span><span style="text-align:right;">${esc(table.measure.toUpperCase())}</span>
           </div>
           ${table.rows.map(row => `
@@ -150,19 +155,23 @@ const playoffHistoryMarkup = ({ tables, resumes, archivedGames, averageFact }) =
               <span>${row.year} ${esc(row.stage)}</span><span style="text-align:right;">${score(row.value)}</span>
             </div>`).join('')}
         </div>`).join('')}
-    </div>` : ''}
+    </div></div>` : ''}
   ${resumes.length ? `
-    <div style="margin-top:16px;">${section('Playoff resumes')}</div>
+    <div style="min-width:0;margin-top:16px;">
+    ${section('Playoff resumes')}
     <div style="font:10px Arial;color:${C.muted};margin-bottom:4px;">Championship-bracket history · ${archivedGames} archived league games</div>
-    <div style="display:grid;grid-template-columns:1fr repeat(4,104px);gap:5px;font:800 9px Arial;color:${C.muted};padding:4px 0;border-bottom:1px solid ${C.ink};">
-      <span>MANAGER</span><span>PLAYOFF W–L</span><span>SEMIFINAL W–L</span><span>FINALS REACHED</span><span>TITLES</span>
+    <div style="display:grid;grid-template-columns:${columns};gap:5px;align-items:end;font:800 9px Arial;color:${C.muted};padding:4px 0;border-bottom:1px solid ${C.ink};">
+      <span>MANAGER</span><span>PLAYOFF${compact ? '<br/>' : ' '}W–L</span><span>SEMIFINAL${compact ? '<br/>' : ' '}W–L</span><span>FINALS${compact ? '<br/>' : ' '}REACHED</span><span>TITLES</span>
     </div>
     ${resumes.map(row => `
-      <div style="display:grid;grid-template-columns:1fr repeat(4,104px);gap:5px;padding:5px 0;border-bottom:1px solid ${C.line};font:11px Arial;">
+      <div style="display:grid;grid-template-columns:${columns};gap:5px;padding:5px 0;border-bottom:1px solid ${C.line};font:11px Arial;">
         <strong>${esc(row.name)}</strong><span>${esc(row.record)}</span><span>${esc(row.semis)}</span><span>${row.finals}</span><span>${row.titles}</span>
       </div>`).join('')}
+    </div>
   ` : ''}
-`
+  </div>
+  `
+}
 
 const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results, byes, facts, openingTeamFacts, pendingBracket, historic }, season) => `
   <div style="display:flex;justify-content:space-between;align-items:center;">
