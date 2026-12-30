@@ -35,3 +35,18 @@ test('opening preview has no post-round historical rankings or resumes', () => {
   assert.deepEqual(context.tables, [])
   assert.deepEqual(context.resumes, [])
 })
+
+test('championship preview recognizes a record consecutive run and counts the pending final appearance', () => {
+  const previous = [
+    playoff(2022, 'A', 'C', 3, 120, 90),
+    playoff(2024, 'A', 'C', 2, 110, 90), playoff(2024, 'A', 'C', 3, 120, 90),
+    playoff(2025, 'A', 'C', 2, 110, 90),
+    playoff(2025, 'B', 'A', 3, 120, 90),
+  ]
+  const results = [{ teams: [team('A'),team('C')], winner: team('A'), scores: [100,90] }]
+  const context = buildPlayoffHistoricalContext({ archive: previous, results, season: 2026, week: 16, round: 2, preview })
+  assert.match(context.milestoneFacts[0], /three consecutive finals \(2024–2026\)/)
+  assert.match(context.milestoneFacts[0], /four career finals/)
+  assert.equal(context.resumes.find(t=>t.name==='A').finals,4)
+  assert.equal(context.resumes.find(t=>t.name==='B').finals,2)
+})

@@ -132,9 +132,10 @@ const compactHistoricalMarkup = (context, recapWeek, season) => {
   return `<div style="margin-top:5px;">${section(`Historical context | through Week ${recapWeek}`)}</div><div style="display:grid;grid-template-columns:${historyColumns};gap:20px;">${ranking}${cohorts}</div>${facts.length?`<div style="display:grid;grid-template-columns:repeat(${facts.length},1fr);gap:10px;margin-top:6px;">${facts.map(item=>`<div style="min-height:32px;padding:5px 7px;border-top:2px solid ${C.ink};background:#fffdf8;font-size:5.7px;line-height:1.3;"><strong>${esc(item.text)}</strong></div>`).join('')}</div>`:''}`
 }
 
-const playoffHistoryMarkup = ({ tables, resumes, archivedGames }) => `
-  ${tables.length ? `
+const playoffHistoryMarkup = ({ tables, resumes, archivedGames, averageFact }) => `
+  ${tables.length || averageFact ? `
     <div style="margin-top:16px;">${section('Playoff record book')}</div>
+    ${averageFact ? `<div style="font-size:12px;line-height:1.3;margin:0 0 9px;color:${C.ink};"><strong>${esc(averageFact)}</strong></div>` : ''}
     <div style="display:grid;grid-template-columns:repeat(${tables.length},minmax(0,1fr));gap:18px;">
       ${tables.map(table => `
         <div style="min-width:0;">
@@ -154,7 +155,7 @@ const playoffHistoryMarkup = ({ tables, resumes, archivedGames }) => `
     <div style="margin-top:16px;">${section('Playoff resumes')}</div>
     <div style="font:10px Arial;color:${C.muted};margin-bottom:4px;">Championship-bracket history · ${archivedGames} archived league games</div>
     <div style="display:grid;grid-template-columns:1fr repeat(4,104px);gap:5px;font:800 9px Arial;color:${C.muted};padding:4px 0;border-bottom:1px solid ${C.ink};">
-      <span>MANAGER</span><span>PLAYOFF W–L</span><span>SEMIFINAL W–L</span><span>FINALS</span><span>TITLES</span>
+      <span>MANAGER</span><span>PLAYOFF W–L</span><span>SEMIFINAL W–L</span><span>FINALS REACHED</span><span>TITLES</span>
     </div>
     ${resumes.map(row => `
       <div style="display:grid;grid-template-columns:1fr repeat(4,104px);gap:5px;padding:5px 0;border-bottom:1px solid ${C.line};font:11px Arial;">
@@ -202,7 +203,7 @@ const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results
   ${facts.length ? `
     <div style="margin-top:${recapLabel ? 16 : 22}px;">${section('Playoff fun facts')}</div>
     <div style="display:grid;grid-template-columns:repeat(${recapLabel && facts.length>1 ? 2 : 1},minmax(0,1fr));gap:7px 12px;">
-    ${facts.map(fact => `<div style="font-size:14px;line-height:1.4;padding:${recapLabel ? '6px 10px' : '8px 10px'};margin-bottom:${recapLabel ? '0' : '7px'};background:#fffdf8;border-left:3px solid ${C.gold};">${esc(fact)}</div>`).join('')}
+    ${facts.map(fact => `<div data-playoff-fact style="font-size:14px;line-height:1.4;padding:${recapLabel ? '6px 10px' : '8px 10px'};margin-bottom:${recapLabel ? '0' : '7px'};background:#fffdf8;border-left:3px solid ${C.gold};">${esc(fact)}</div>`).join('')}
     </div>
   ` : ''}
   ${playoffHistoryMarkup(historic)}
@@ -216,7 +217,7 @@ const playoffMarkup = ({ editionWeek, recapLabel, previewLabel, preview, results
         </div>`).join('')}
     </div>
   ` : ''}
-  <div style="position:absolute;left:48px;right:48px;bottom:15px;border-top:1px solid ${C.ink};padding-top:6px;font:9px Arial;color:${C.muted};">BLAJ WEEKLY · PLAYOFF EDITION</div>
+  <div data-playoff-footer style="position:absolute;left:48px;right:48px;bottom:15px;border-top:1px solid ${C.ink};padding-top:6px;font:9px Arial;color:${C.muted};">BLAJ WEEKLY · PLAYOFF EDITION</div>
 `
 
 async function fetchPlayoffRows(url) {
@@ -236,6 +237,14 @@ async function saveNewsletter(report, filename) {
   const shell=document.createElement('div');shell.style.position='absolute';shell.style.left='-10000px';shell.style.top='0';shell.appendChild(report);document.body.appendChild(shell)
   try{
     if(document.fonts?.ready)await document.fonts.ready
+    const footer = report.querySelector('[data-playoff-footer]')
+    if (footer) {
+      const facts = [...report.querySelectorAll('[data-playoff-fact]')]
+      while (facts.length > 2 && footer.previousElementSibling.getBoundingClientRect().bottom >
+        footer.getBoundingClientRect().top - 30) {
+        facts.pop().remove()
+      }
+    }
     const canvas=await html2canvas(report,{scale:3,backgroundColor:C.paper,useCORS:true,logging:false})
     const pdf=new jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true})
     pdf.addImage(canvas.toDataURL('image/png'),'PNG',0,0,210,297,undefined,'FAST')
